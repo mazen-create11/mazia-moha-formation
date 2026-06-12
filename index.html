@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MAZIA — Espace Moha</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231A1712'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='600' text-anchor='middle' fill='%23C2A05A'%3EMZ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231A1712'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='600' text-anchor='middle' fill='%23C2A05A'%3EMZ%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MAZIA%22%2C%22short_name%22%3A%22MAZIA%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F1EBDF%22%2C%22theme_color%22%3A%22%231A1712%22%7D">
+<meta name="theme-color" content="#1A1712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MAZIA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EBDF; --paper2:#FAF5EB; --card:#FFFDF8;
+  --ink:#1A1712; --ink2:#3A332A; --muted:#7C7365; --faint:#B2A793;
+  --gold:#977733; --gold2:#C2A05A; --gold3:#E2C57E; --goldwash:rgba(151,119,51,.06);
+  --green:#3C7350; --red:#AC4438; --teal:#2A5450;
+  --line:rgba(26,23,18,.085); --line2:rgba(26,23,18,.15);
+  --r:16px; --rs:11px;
+  --sh:0 30px 64px -34px rgba(64,48,22,.40);
+  --sh-sm:0 12px 30px -18px rgba(64,48,22,.30);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;background-color:var(--paper);color:var(--ink2);
+  line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;font-size:16px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
+    radial-gradient(1100px 620px at 5% -12%,rgba(196,160,90,.14),transparent 60%),
+    radial-gradient(960px 540px at 100% 1%,rgba(151,119,51,.07),transparent 56%);
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-size:180px 180px,auto,auto;
+  background-attachment:fixed,fixed,fixed;
+}
+h1,h2,h3,h4,.serif{font-family:'Newsreader',Georgia,serif;letter-spacing:-.022em;line-height:1.06;color:var(--ink);font-weight:500;font-optical-sizing:auto}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hidden{display:none!important}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(244,239,230,.82);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-sm)}
+.logo span{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:21px;line-height:1;letter-spacing:.01em;background:linear-gradient(135deg,#E8C982,#B8862F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand b{font-family:'Newsreader';font-weight:600;font-size:19px;letter-spacing:.06em;color:var(--ink);display:block;line-height:1}
+.brand small{display:block;color:var(--gold);font-size:11px;margin-top:3px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.ring{position:relative;width:42px;height:42px}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:600;font-family:'Newsreader';color:var(--ink)}
+
+/* HERO */
+.hero{padding:58px 0 30px}
+.hero .eyebrow{margin-bottom:20px;display:inline-block}
+.hero h1{font-size:clamp(37px,7vw,64px);font-weight:400;margin-bottom:22px;line-height:1.02;letter-spacing:-.028em}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero .lead{color:var(--ink2);font-size:18px;max-width:560px;line-height:1.7}
+.rule{width:54px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:26px 0}
+
+.welcome{margin-top:26px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--rs);background:var(--paper2);box-shadow:var(--sh-sm)}
+.welcome p{font-family:'Newsreader';font-style:italic;font-weight:400;font-size:18px;color:var(--ink);line-height:1.55;margin:0}
+.welcome .sig{font-family:'Hanken Grotesk';font-style:normal;font-size:11.5px;color:var(--gold);letter-spacing:.14em;margin-top:10px;text-transform:uppercase;font-weight:600}
+.pstrip{display:flex;gap:0;flex-wrap:wrap;margin-top:30px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.pcard{flex:1;min-width:120px;padding:18px 20px;border-right:1px solid var(--line)}
+.pcard:last-child{border-right:none}
+.pcard .n{font-family:'Newsreader';font-weight:600;font-size:27px;line-height:1;color:var(--ink)}
+.pcard .l{color:var(--muted);font-size:12px;margin-top:6px;letter-spacing:.02em}
+.pbar{height:6px;border-radius:100px;background:rgba(33,28,22,.07);overflow:hidden;margin-top:18px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:100px;transition:width .9s cubic-bezier(.22,1,.36,1)}
+
+/* CONTINUE */
+.continue{margin:34px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:var(--sh);position:relative;overflow:hidden}
+.continue::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--gold2))}
+.continue .meta .eyebrow{margin-bottom:8px;display:block}
+.continue .meta h3{font-size:24px;font-weight:500;margin-bottom:5px}
+.continue .meta p{color:var(--muted);font-size:14.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:500;font-size:15px;padding:14px 26px;border-radius:100px;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:var(--sh-sm)}
+.btn:hover{transform:translateY(-2px);background:#000;box-shadow:0 16px 34px -16px rgba(0,0,0,.5)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#8E6A22);color:#FBF6EA}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{background:var(--goldwash);border-color:var(--gold)}
+
+/* SECTION */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:48px 0 8px}
+.sec-h h2{font-size:25px;font-weight:500}
+.sec-h span{color:var(--faint);font-size:12.5px;letter-spacing:.04em}
+.sec-rule{height:1px;background:var(--line);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.card.unlocked{cursor:pointer}
+.card.unlocked:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--sh)}
+.card.locked{opacity:.55}
+.card.done{border-color:rgba(63,122,82,.35)}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.daynum{font-family:'Newsreader';font-weight:500;font-size:34px;color:var(--gold2);line-height:1}
+.card.locked .daynum{color:var(--faint)}
+.card .mark{font-size:15px}
+.card h3{font-size:18.5px;font-weight:500;margin-bottom:8px;line-height:1.25}
+.card .tag{color:var(--muted);font-size:13.5px;min-height:42px;line-height:1.5}
+.card .ft{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.card .ft .dur{color:var(--faint);font-size:11.5px;letter-spacing:.04em}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:100px;letter-spacing:.03em}
+.status.s-lock{background:rgba(33,28,22,.05);color:var(--faint)}
+.status.s-go{background:var(--goldwash);color:var(--gold)}
+.status.s-done{background:rgba(63,122,82,.1);color:var(--green)}
+
+/* LESSON / COACH */
+#lessonView,#coachView{padding-bottom:90px}
+.lv-top{padding:24px 0 6px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:100px;border:1px solid var(--line);transition:.2s;background:var(--card)}
+.back:hover{color:var(--ink);border-color:var(--gold);background:var(--goldwash)}
+.lv-head{padding:28px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lv-head .kick{margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.lv-head .kick .ln{font-family:'Newsreader';font-size:46px;font-weight:400;color:var(--gold2);line-height:1}
+.lv-head .kick .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.lv-head h1{font-size:clamp(30px,5.6vw,46px);font-weight:400;margin-bottom:18px;line-height:1.05;letter-spacing:-.026em}
+.obj{background:var(--paper2);border:1px solid var(--line);border-left:2px solid var(--gold2);border-radius:var(--rs);padding:17px 22px;color:var(--ink2);font-size:16px;margin-top:6px;line-height:1.6}
+.obj b{color:var(--gold);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+
+.content{padding:10px 0;max-width:720px}
+.content h2{font-size:30px;font-weight:500;margin:48px 0 6px;letter-spacing:-.025em}
+.content h2+.hr{width:42px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold3));margin-bottom:16px;border-radius:2px}
+.content h3{font-family:'Newsreader';font-style:italic;font-size:22px;font-weight:500;margin:32px 0 8px;color:var(--ink);letter-spacing:-.01em}
+.content p{color:var(--ink2);margin:13px 0;font-size:16.5px;line-height:1.8}
+.content ul,.content ol{margin:14px 0 14px 2px;padding-left:22px}
+.content li{color:var(--ink2);margin:9px 0;font-size:16px;line-height:1.72}
+.content li::marker{color:var(--gold)}
+.content b,.content strong{color:var(--ink);font-weight:600}
+.content em{font-family:'Newsreader';font-style:italic;color:var(--gold)}
+.callout{background:var(--paper2);border:1px solid var(--line);border-left:2px solid var(--gold2);border-radius:var(--rs);padding:18px 22px;margin:24px 0;font-size:15.5px;color:var(--ink2);line-height:1.68}
+.callout.warn{background:rgba(172,68,56,.045);border-left-color:var(--red)}
+.callout .h{display:block;font-family:'Hanken Grotesk';font-weight:700;color:var(--gold);margin-bottom:6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.16em}
+.callout.warn .h{color:var(--red)}
+.callout.goal{background:rgba(60,115,80,.05);border-left-color:var(--green)}
+.callout.goal .h{color:var(--green)}
+.callout.goal b{color:var(--green)}
+.roadmap{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.roadmap .rstep{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh-sm)}
+.roadmap .rn{font-family:'Newsreader';font-size:13px;color:var(--paper);background:var(--gold);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;margin-bottom:8px;font-weight:600}
+.roadmap .rt{font-size:13.5px;color:var(--ink2);line-height:1.42}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+td{color:var(--ink2)}
+td b{color:var(--ink)}
+tr:last-child td{border-bottom:none}
+.tableWrap{border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;background:var(--card);margin:18px 0}
+.tableWrap table{margin:0}
+.tableWrap th,.tableWrap td{padding-left:18px}
+
+/* PROJET fil rouge */
+.projet{background:linear-gradient(135deg,var(--paper2),#EFE4CE);border:1px solid rgba(151,119,51,.26);border-radius:var(--r);padding:24px 26px;margin:34px 0;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.projet::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(226,197,126,.4),transparent 70%)}
+.projet .eyebrow{display:block;margin-bottom:9px}
+.projet h4{font-family:'Newsreader';font-size:22px;font-weight:500;margin-bottom:6px;color:var(--ink);letter-spacing:-.02em}
+.projet p{font-size:15.5px;color:var(--ink2);line-height:1.6;position:relative}
+
+/* MANIPS */
+.practice{background:linear-gradient(180deg,var(--paper2),transparent 60%);border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 8px;margin:34px 0}
+.practice-head{margin-bottom:6px}
+.practice-head .eyebrow{display:block;margin-bottom:9px}
+.practice-head h2{font-family:'Newsreader';font-size:26px;font-weight:400;color:var(--ink);line-height:1.1}
+.practice-head p{color:var(--ink2);font-size:14.5px;line-height:1.6;margin-top:8px;max-width:640px}
+.manips{margin:18px 0 0}
+.manip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;box-shadow:var(--sh-sm);transition:.18s}
+.manip:hover{border-color:var(--line2);box-shadow:var(--sh)}
+.manip .mh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.manip .badge{font-family:'Newsreader';font-weight:600;font-size:15px;color:var(--paper);background:var(--ink);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.manip .mh b{font-size:16px;font-weight:600;color:var(--ink)}
+.manip .desc{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.code{position:relative;background:#221E18;border:1px solid rgba(0,0,0,.2);border-radius:var(--rs);padding:16px 17px;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px;line-height:1.75;color:#E8DFC9;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#D9CDB0;font-size:11px;font-weight:600;padding:5px 12px;border-radius:7px;transition:.2s;font-family:'Hanken Grotesk'}
+.copy:hover{color:#fff;background:rgba(255,255,255,.16)}
+.copy.ok{color:#A9D8B6;border-color:rgba(169,216,182,.4)}
+
+/* QUIZ */
+.quiz{margin:42px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 26px;box-shadow:var(--sh)}
+.quiz .qhead{text-align:center;margin-bottom:26px}
+.quiz .qhead .eyebrow{display:block;margin-bottom:10px}
+.quiz .qhead h2{font-size:27px;font-weight:500;margin-bottom:7px}
+.quiz .qhead p{color:var(--muted);font-size:14px}
+.qitem{padding:22px 0;border-top:1px solid var(--line)}
+.qitem:first-of-type{border-top:none;padding-top:6px}
+.qitem .q{font-weight:600;font-size:16.5px;margin-bottom:14px;display:flex;gap:11px;color:var(--ink)}
+.qitem .q .qn{color:var(--gold);font-family:'Newsreader';font-weight:600}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer;transition:.18s;font-size:15px;color:var(--ink2);background:var(--paper2)}
+.opt:hover{border-color:var(--gold);background:var(--goldwash)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--faint);flex-shrink:0;transition:.18s;position:relative}
+.opt.sel{border-color:var(--gold);background:var(--goldwash)}
+.opt.sel .dot{border-color:var(--gold);background:var(--gold)}
+.opt.sel .dot::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--card)}
+.opt.correct{border-color:var(--green);background:rgba(63,122,82,.08)}
+.opt.correct .dot{border-color:var(--green);background:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(176,70,60,.07)}
+.opt.wrong .dot{border-color:var(--red);background:var(--red)}
+.opt.locked{pointer-events:none}
+.explain{margin-top:12px;padding:13px 16px;background:rgba(63,122,82,.06);border:1px solid rgba(63,122,82,.2);border-radius:10px;font-size:13.5px;color:#2E5A3D}
+.explain b{color:var(--green)}
+.qsubmit{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:26px}
+.qsubmit .btn{width:100%;justify-content:center;max-width:340px}
+.result{text-align:center;padding:6px 0;display:none}
+.result.show{display:block}
+.result .score{font-family:'Newsreader';font-weight:600;font-size:46px;line-height:1}
+.result.pass .score{color:var(--green)}
+.result.fail .score{color:var(--red)}
+.result .msg{color:var(--muted);margin:8px 0 4px;font-size:15px}
+
+/* COACH */
+.coach-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(44,90,86,.08);border:1px solid rgba(44,90,86,.26);color:var(--teal);font-size:11.5px;font-weight:600;padding:6px 14px;border-radius:100px;letter-spacing:.1em;text-transform:uppercase}
+.coach-block{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:18px 0;box-shadow:var(--sh-sm)}
+.coach-block h3{font-family:'Newsreader';color:var(--ink);font-size:20px;font-weight:500;margin-bottom:4px}
+.coach-block .sub{color:var(--muted);font-size:12.5px;margin-bottom:8px;letter-spacing:.04em}
+.cnote{background:rgba(44,90,86,.06);border:1px solid rgba(44,90,86,.2);border-radius:10px;padding:13px 16px;margin-top:14px;font-size:13.5px;color:#244A47}
+.cnote b{color:var(--teal)}
+
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--paper);padding:13px 24px;border-radius:100px;font-size:14px;font-weight:500;z-index:90;transition:transform .4s cubic-bezier(.22,1,.36,1);box-shadow:var(--sh)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+footer{text-align:center;padding:46px 0 34px;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);margin-top:46px}
+footer b{color:var(--muted)}
+footer .links{margin-top:14px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+footer .links button{font-size:11.5px;color:var(--faint);text-decoration:underline;cursor:pointer;letter-spacing:.02em}
+footer .links button:hover{color:var(--gold)}
+
+.content a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;font-weight:500}
+.content a:hover{color:var(--ink)}
+.projet-input{width:100%;margin-top:14px;min-height:92px;resize:vertical;font-family:'Hanken Grotesk';font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:var(--rs);padding:13px 15px;line-height:1.55}
+.projet-input:focus{outline:none;border-color:var(--gold)}
+.projet-saved{font-size:11.5px;color:var(--green);margin-top:7px;min-height:14px;letter-spacing:.04em}
+.ask-coach{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none;border:1px solid rgba(44,90,86,.3);background:rgba(44,90,86,.05);padding:9px 16px;border-radius:100px;transition:.2s}
+.ask-coach:hover{background:rgba(44,90,86,.1);border-color:var(--teal)}
+.modal-ov{position:fixed;inset:0;background:rgba(20,17,12,.5);backdrop-filter:blur(4px);display:none;place-items:center;z-index:200;padding:20px}
+.modal-ov.show{display:grid}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgba(0,0,0,.28);width:100%;max-width:520px;padding:24px}
+.modal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.modal-x{background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer;line-height:1}
+.modal-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.modal textarea{width:100%;min-height:130px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--rs);font-family:'Hanken Grotesk';font-size:15px;background:var(--paper);color:var(--ink);resize:vertical;line-height:1.5}
+.modal textarea:focus{outline:none;border-color:var(--gold)}
+.modal-act{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.cinbox{background:var(--card);border:1px solid var(--gold2);border-radius:var(--r);padding:22px 24px;margin-bottom:18px;box-shadow:var(--sh-sm)}
+.cinbox .ci-h{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.cmsg{border-top:1px solid var(--line);padding:14px 0}
+.cmsg:first-of-type{border-top:none}
+.cmsg .cm-meta{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.cmsg .cm-text{font-size:15px;color:var(--ink2);line-height:1.55;white-space:pre-wrap}
+.ci-badge{font-size:11px;font-weight:700;background:var(--teal);color:#fff;padding:2px 9px;border-radius:100px}
+.recap{background:var(--paper2);border:1px solid var(--line);border-left:2px solid var(--green);border-radius:var(--r);padding:20px 24px;margin:24px 0}
+.recap .eyebrow{display:block;margin-bottom:10px;color:var(--green)}
+.recap ul{margin:0;padding-left:20px}
+.recap li{font-size:14.5px;color:var(--ink2);margin:9px 0;line-height:1.55}
+.recap li b{color:var(--ink)}
+.recap li::marker{color:var(--green)}
+.pcard .n .fire{font-size:19px}
+.fiche-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0;box-shadow:var(--sh-sm)}
+.fiche-item .eyebrow{display:block;margin-bottom:8px}
+.fiche-q{font-family:'Newsreader';font-style:italic;font-size:17px;color:var(--ink);margin-bottom:11px;line-height:1.4}
+.fiche-a{font-size:15px;color:var(--ink2);white-space:pre-wrap;line-height:1.6;border-left:2px solid var(--gold2);padding-left:14px}
+.fiche-a.empty{color:var(--faint);font-style:italic;border-left-color:var(--line2)}
+.fiche-actions,.cert-actions{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 22px}
+.gloss-search{width:100%;padding:13px 16px;border:1px solid var(--line2);border-radius:var(--rs);font-family:'Hanken Grotesk';font-size:15px;margin-bottom:6px;background:var(--card);color:var(--ink)}
+.gloss-search:focus{outline:none;border-color:var(--gold)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;margin-top:8px}
+.gloss-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px 19px;box-shadow:var(--sh-sm);transition:.18s}
+.gloss-item:hover{border-color:var(--gold);box-shadow:var(--sh);transform:translateY(-2px)}
+.gloss-term{font-family:'Newsreader';font-size:20px;color:var(--ink);font-weight:500;line-height:1.1}
+.gloss-def{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.55}
+.gloss-ex{display:block;font-size:13px;color:var(--gold);margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-style:italic;line-height:1.45}
+.cert{background:var(--card);border:1px solid var(--gold2);border-radius:18px;padding:50px 40px;text-align:center;box-shadow:var(--sh);margin:10px 0}
+.cert .seal{width:64px;height:64px;border-radius:16px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:var(--sh-sm)}
+.cert .seal span{font-family:'Newsreader';font-weight:600;font-size:27px;background:linear-gradient(135deg,#E8C982,#B8862F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cert .eyebrow{display:block;margin-bottom:14px}
+.cert h1{font-size:36px;font-weight:400;margin:6px 0}
+.cert .name{font-family:'Newsreader';font-style:italic;font-size:30px;color:var(--gold);margin:14px 0}
+.cert p{color:var(--ink2);font-size:15px;max-width:440px;margin:8px auto}
+.cert .sign{margin:30px auto 0;display:flex;justify-content:space-between;max-width:360px;font-size:12px;color:var(--muted)}
+.cert .sign b{display:block;color:var(--ink);font-family:'Newsreader';font-size:16px;font-weight:500;margin-top:2px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:14px;margin-bottom:20px}
+.res{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;cursor:pointer;transition:.22s;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh-sm)}
+.res:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--sh)}
+.res .ri{width:42px;height:42px;border-radius:12px;background:var(--goldwash);display:grid;place-items:center;transition:.22s}
+.res .ri svg{width:21px;height:21px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.res:hover .ri{background:var(--gold2)}
+.res:hover .ri svg{stroke:var(--ink)}
+.res b{font-family:'Newsreader';font-weight:500;font-size:18px;color:var(--ink);margin-top:14px}
+.res small{color:var(--muted);font-size:13px;margin-top:2px}
+.defi{background:linear-gradient(135deg,var(--paper2),#EFE4CE);border:1px solid rgba(151,119,51,.26);border-radius:var(--r);padding:22px 24px;margin:24px 0;box-shadow:var(--sh-sm)}
+.defi .eyebrow{display:block;margin-bottom:6px}
+.defi h4{font-family:'Newsreader';font-size:21px;font-weight:500;color:var(--ink);margin-bottom:12px}
+.defi .check{display:flex;align-items:flex-start;gap:11px;padding:9px 0;cursor:pointer;font-size:15px;color:var(--ink2);border-top:1px solid rgba(151,119,51,.14)}
+.defi .check:first-of-type{border-top:none}
+.defi .box,.step .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--gold2);flex-shrink:0;margin-top:1px;display:grid;place-items:center;transition:.15s;color:transparent;font-size:13px;font-weight:700}
+.defi .check.done .box{background:var(--gold);border-color:var(--gold);color:#fff}
+.defi .check.done span{color:var(--faint);text-decoration:line-through}
+.defi .prog{font-size:12.5px;color:var(--gold);font-weight:600;margin-top:12px}
+.audio-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-left:10px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line2);background:var(--card);padding:9px 16px;border-radius:100px;cursor:pointer;transition:.2s}
+.audio-btn:hover{border-color:var(--gold);background:var(--goldwash)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 20px}
+.calc-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.calc-grid input{font-family:'Newsreader';font-size:22px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:var(--rs);padding:12px 14px;width:100%}
+.calc-grid input:focus{outline:none;border-color:var(--gold)}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh-sm)}
+.calc-card .cv{font-family:'Newsreader';font-size:29px;color:var(--ink);line-height:1}
+.calc-card.good .cv{color:var(--green)} .calc-card.bad .cv{color:var(--red)}
+.calc-card .cl{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.tool-cat{font-family:'Newsreader';font-style:italic;font-size:21px;color:var(--gold);margin:26px 0 4px}
+.tool-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tool-meta b{font-family:'Newsreader';font-size:17px;color:var(--ink);font-weight:500}
+.tool-meta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.tool-use{color:var(--gold)!important;font-weight:500;margin-top:5px!important;letter-spacing:.01em}
+.tool-step{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);background:rgba(44,90,86,.08);padding:2px 8px;border-radius:100px;margin-top:6px}
+.tool-tag{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;white-space:nowrap}
+.tool-tag.free{background:rgba(60,115,80,.12);color:var(--green)}
+.tool-tag.paid{background:var(--goldwash);color:var(--gold)}
+.tool-tag.freemium{background:rgba(44,90,86,.1);color:var(--teal)}
+#caseContent{counter-reset:cs;margin-top:8px}
+.case-item{position:relative;margin:0;padding:2px 0 28px 60px;counter-increment:cs}
+.case-item::before{content:counter(cs);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:'Newsreader';font-size:19px;display:grid;place-items:center;z-index:1;box-shadow:var(--sh-sm)}
+.case-item::after{content:'';position:absolute;left:19.25px;top:44px;bottom:0;width:1.5px;background:var(--line2)}
+.case-item:last-child::after{display:none}
+.case-item .eyebrow{display:block;margin-bottom:5px}
+.case-item h3{font-family:'Newsreader';font-size:22px;font-weight:500;color:var(--ink);margin-bottom:7px;line-height:1.15}
+.case-item p{font-size:15.5px;color:var(--ink2);line-height:1.7}
+.steps-box,.badges-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:16px 0;box-shadow:var(--sh-sm)}
+.step{display:flex;align-items:flex-start;gap:11px;padding:11px 0;cursor:pointer;font-size:15px;color:var(--ink2);border-top:1px solid var(--line)}
+.step:first-of-type{border-top:none}
+.step.done .box{background:var(--green);border-color:var(--green);color:#fff}
+.step.done span{color:var(--faint)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+.badge-b{text-align:center;padding:18px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper2);transition:.2s}
+.badge-b.on{border-color:var(--gold);background:var(--goldwash)}
+.badge-b .bi{font-size:30px;filter:grayscale(1);opacity:.35}
+.badge-b.on .bi{filter:none;opacity:1}
+.badge-b .bl{font-size:12.5px;font-weight:600;color:var(--faint);margin-top:8px}
+.badge-b.on .bl{color:var(--gold)}
+.menu-btn{background:none;border:1px solid var(--line2);border-radius:11px;width:42px;height:42px;display:grid;place-items:center;font-size:17px;color:var(--ink);cursor:pointer;transition:.2s}
+.menu-btn:hover{border-color:var(--gold);background:var(--goldwash)}
+.nav-overlay{position:fixed;inset:0;background:rgba(26,23,18,.42);backdrop-filter:blur(2px);z-index:60;opacity:0;transition:opacity .3s}
+.nav-overlay.show{opacity:1}
+.nav-panel{position:fixed;top:0;right:0;height:100%;width:300px;max-width:86vw;background:var(--paper2);border-left:1px solid var(--line);box-shadow:var(--sh);z-index:61;transform:translateX(102%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:18px;overflow-y:auto}
+.nav-panel.open{transform:translateX(0)}
+.nav-head{display:flex;align-items:center;gap:11px;padding-bottom:16px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.nav-head .logo{width:38px;height:38px;border-radius:11px}
+.nav-head b{font-family:'Newsreader';font-size:18px;letter-spacing:.06em;flex:1;color:var(--ink)}
+.nav-head button{background:none;border:none;font-size:17px;color:var(--muted);cursor:pointer;width:30px;height:30px}
+.nav-link{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;padding:12px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--ink2);cursor:pointer;transition:.16s;font-family:'Hanken Grotesk'}
+.nav-link:hover{background:var(--goldwash);color:var(--ink)}
+.nav-sep{height:1px;background:var(--line);margin:8px 4px}
+.nav-htxt{flex:1}
+.nav-htxt b{font-family:'Newsreader';font-size:17px;letter-spacing:.06em;color:var(--ink);display:block;line-height:1.1}
+.nav-htxt small{color:var(--gold);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.nav-prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:8px}
+.np-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.np-bar{height:6px;border-radius:100px;background:rgba(33,28,22,.08);overflow:hidden}
+.np-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:100px;transition:width .6s}
+.nav-sect{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:14px 8px 4px}
+.nav-link{gap:0;font-size:14px}
+.nav-link .ni{width:30px;height:30px;border-radius:9px;background:var(--goldwash);display:grid;place-items:center;font-size:15px;margin-right:11px;flex-shrink:0;transition:.16s}
+.nav-link:hover{transform:translateX(2px)}
+.nav-link:hover .ni{background:var(--gold2)}
+.nav-link.coach .ni{background:rgba(44,90,86,.12)}
+.ni svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-link:hover .ni svg{stroke:var(--ink)}
+.nav-link.coach .ni svg{stroke:var(--teal)}
+.plib{border-left:2px solid var(--gold2)}
+.plib .pcat{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:var(--goldwash);padding:3px 10px;border-radius:100px}
+.skill{border-left:2px solid var(--gold2)}
+.skill .si{width:42px;height:42px;border-radius:11px;background:var(--goldwash);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.chip{font-size:13px;font-weight:600;padding:7px 14px;border-radius:100px;border:1px solid var(--line2);background:var(--card);color:var(--muted);cursor:pointer;transition:.18s;font-family:'Hanken Grotesk'}
+.chip:hover{border-color:var(--gold);color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plib{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:12px 0;box-shadow:var(--sh-sm)}
+.plib .pcat{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.plib h4{font-family:'Newsreader';font-size:18px;font-weight:500;color:var(--ink);margin:3px 0 11px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0;box-shadow:var(--sh-sm)}
+.skill .sh{display:flex;align-items:center;gap:12px;margin-bottom:3px}
+.skill .si{font-size:25px}
+.skill h4{font-family:'Newsreader';font-size:20px;font-weight:500;color:var(--ink)}
+.skill .sd{color:var(--muted);font-size:13.5px;margin:4px 0 13px}
+.clist{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:16px 0;box-shadow:var(--sh-sm)}
+.clist h3{font-family:'Newsreader';font-style:italic;font-size:20px;color:var(--ink);margin-bottom:8px}
+.clist .citem{display:flex;align-items:flex-start;gap:11px;padding:10px 0;cursor:pointer;font-size:15px;color:var(--ink2);border-top:1px solid var(--line)}
+.clist .citem:first-of-type{border-top:none}
+.clist .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--gold2);flex-shrink:0;margin-top:1px;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:700;transition:.15s}
+.clist .citem.done .box{background:var(--green);border-color:var(--green);color:#fff}
+.clist .citem.done span{color:var(--faint);text-decoration:line-through}
+@media(max-width:560px){ .calc-grid{grid-template-columns:1fr} }
+@media print{ header,#homeView,#lessonView,#coachView,#glossView,#promptsView,#calcView,#toolsView,#caseView,#progressView,.back,.fiche-actions,.cert-actions,#toast,#confetti,footer{display:none!important} body{background:#fff!important} .wrap{max-width:none} }
+@media(max-width:560px){
+  .hero{padding:40px 0 20px}
+  .continue{flex-direction:column;align-items:flex-start;padding:24px}
+  .continue .btn{width:100%;justify-content:center}
+  .quiz{padding:24px 16px}
+  .pcard{min-width:92px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <div class="logo"><span>MZ</span></div>
+      <div><b>Espace Moha</b></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="ring" title="Progression">
+        <svg width="42" height="42"><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(33,28,22,.1)" stroke-width="3.5"/><circle id="ringFill" cx="21" cy="21" r="17" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="106.8"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6A35A"/><stop offset="1" stop-color="#A57C2B"/></linearGradient></defs></svg>
+        <span class="pct" id="ringPct">0%</span>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div id="navOverlay" class="nav-overlay hidden"></div>
+<nav id="navPanel" class="nav-panel">
+  <div class="nav-head"><div class="logo"><span>MZ</span></div><div class="nav-htxt"><b>MAZIA</b><small>Espace Moha</small></div><button id="navClose" aria-label="Fermer">✕</button></div>
+  <div class="nav-prog" id="navProg"></div>
+  <div class="nav-sect">Apprendre</div>
+  <button class="nav-link" data-home="1"><span class="ni"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/></svg></span>Accueil &amp; leçons</button>
+  <button class="nav-link" data-view="case"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 6c-1.5-1.2-3.5-2-6-2v14c2.5 0 4.5.8 6 2 1.5-1.2 3.5-2 6-2V4c-2.5 0-4.5.8-6 2Z"/><path d="M12 6v14"/></svg></span>Étude de cas</button>
+  <div class="nav-sect">Outils &amp; IA</div>
+  <button class="nav-link" data-view="prompts"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/></svg></span>Bibliothèque de prompts</button>
+  <button class="nav-link" data-view="skills"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/></svg></span>Assistants prêts à l'emploi</button>
+  <button class="nav-link" data-view="checklists"><span class="ni"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.3 1.3L7.5 5"/><path d="M4 12l1.3 1.3L7.5 11"/><path d="M4 18l1.3 1.3L7.5 17"/></svg></span>Checklists</button>
+  <button class="nav-link" data-view="calc"><span class="ni"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>Calculateur</button>
+  <button class="nav-link" data-view="tools"><span class="ni"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>Annuaire d'outils</button>
+  <button class="nav-link" data-view="mcp"><span class="ni"><svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5"/><rect x="7" y="7" width="10" height="6" rx="2"/><path d="M12 13v4a4 4 0 0 0 4 4h1"/></svg></span>Booster ton Claude (MCP)</button>
+  <button class="nav-link" data-view="gloss"><span class="ni"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v15H7a2 2 0 0 0-2 2V5a2 2 0 0 1 2-2Z"/><path d="M5 19h14"/></svg></span>Glossaire</button>
+  <div class="nav-sect">Mon projet</div>
+  <button class="nav-link" data-view="fiche"><span class="ni"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M18.5 3.5a1.6 1.6 0 0 1 2.3 2.3L13 13.6l-3 .7.7-3 7.8-7.8Z"/></svg></span>Ma fiche projet</button>
+  <button class="nav-link" data-view="progress"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.6L16.5 21 15 13.5"/></svg></span>Ma progression</button>
+  <div class="nav-sep"></div>
+  <button class="nav-link coach" id="navCoach"><span class="ni"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Espace coach</button>
+</nav>
+
+<!-- ============ HOME ============ -->
+<main id="homeView">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Formation privée · conçue pour toi</span>
+      <h1>L'intelligence artificielle et le <em>commerce digital</em>, enfin clairs.</h1>
+      <div class="rule"></div>
+      <p class="lead">Dix leçons pour passer de zéro à ton premier projet en ligne. Chaque étape se mérite : tu valides, tu débloques la suite — et tu repars avec un projet bien réel entre les mains.</p>
+      <div class="welcome">
+        <p>Bienvenue, Moha. Tu as franchi le cap — maintenant, à toi de jouer et de faire grandir tes compétences. Une leçon par jour, et tu repars avec un vrai projet en main.</p>
+        <div class="sig">— Ton coach</div>
+      </div>
+      <div class="pstrip">
+        <div class="pcard"><div class="n" id="stDone">0/10</div><div class="l">Leçons validées</div></div>
+        <div class="pcard"><div class="n" id="stStep">Leçon 1</div><div class="l">Étape en cours</div></div>
+        <div class="pcard"><div class="n" id="stStreakDays">0</div><div class="l">Jours d'affilée</div></div>
+        <div class="pcard"><div class="n" id="stPct">0%</div><div class="l">Parcours</div></div>
+      </div>
+      <div class="pbar"><i id="heroBar" style="width:0%"></i></div>
+    </section>
+
+    <div class="continue" id="continueCard"></div>
+
+    <div class="sec-h"><h2>Ton parcours</h2><span>Valide une leçon pour ouvrir la suivante</span></div>
+    <div class="sec-rule"></div>
+    <div class="grid" id="lessonGrid"></div>
+
+    <div class="sec-h"><h2>Ta boîte à outils</h2><span>Disponible à tout moment</span></div>
+    <div class="sec-rule"></div>
+    <div class="res-grid">
+      <button class="res" data-view="case"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 6c-1.5-1.2-3.5-2-6-2v14c2.5 0 4.5.8 6 2 1.5-1.2 3.5-2 6-2V4c-2.5 0-4.5.8-6 2Z"/><path d="M12 6v14"/></svg></span><b>Étude de cas</b><small>Un projet réel déroulé de A à Z</small></button>
+      <button class="res" data-view="prompts"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/></svg></span><b>Bibliothèque de prompts</b><small>59 prompts pro, copiables</small></button>
+      <button class="res" data-view="skills"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/></svg></span><b>Assistants prêts à l'emploi</b><small>25 « skills » à coller dans Claude</small></button>
+      <button class="res" data-view="checklists"><span class="ri"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.3 1.3L7.5 5"/><path d="M4 12l1.3 1.3L7.5 11"/><path d="M4 18l1.3 1.3L7.5 17"/></svg></span><b>Checklists</b><small>Lancement, page produit, légal…</small></button>
+      <button class="res" data-view="calc"><span class="ri"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span><b>Calculateur</b><small>Marge, prix, rentabilité</small></button>
+      <button class="res" data-view="tools"><span class="ri"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><b>Annuaire d'outils</b><small>IA &amp; e-commerce + liens</small></button>
+      <button class="res" data-view="mcp"><span class="ri"><svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5"/><rect x="7" y="7" width="10" height="6" rx="2"/><path d="M12 13v4a4 4 0 0 0 4 4h1"/></svg></span><b>Booster ton Claude (MCP)</b><small>Brancher Claude à tes outils</small></button>
+      <button class="res" data-view="gloss"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v15H7a2 2 0 0 0-2 2V5a2 2 0 0 1 2-2Z"/><path d="M5 19h14"/></svg></span><b>Glossaire</b><small>Tous les mots-clés</small></button>
+      <button class="res" data-view="fiche"><span class="ri"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M18.5 3.5a1.6 1.6 0 0 1 2.3 2.3L13 13.6l-3 .7.7-3 7.8-7.8Z"/></svg></span><b>Ma fiche projet</b><small>Ton livrable à garder</small></button>
+      <button class="res" data-view="progress"><span class="ri"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.6L16.5 21 15 13.5"/></svg></span><b>Ma progression</b><small>Étapes &amp; badges</small></button>
+    </div>
+  </div>
+  <footer>
+    <p>MAZIA · conçu pour <b>Moha</b></p>
+    <div class="links">
+      <button id="ficheBtn">Ma fiche projet</button>
+      <button id="glossBtn">Glossaire</button>
+      <button id="coachBtn">Espace coach</button>
+      <button id="resetBtn">Réinitialiser ma progression</button>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ LESSON ============ -->
+<main id="lessonView" class="hidden">
+  <div class="wrap">
+    <div class="lv-top"><button class="back" id="backBtn">← Retour au parcours</button></div>
+    <div id="lessonContent"></div>
+  </div>
+</main>
+
+<!-- ============ COACH ============ -->
+<main id="coachView" class="hidden">
+  <div class="wrap">
+    <div class="lv-top"><button class="back" id="coachBack">← Retour</button></div>
+    <div class="lv-head">
+      <span class="coach-badge">Espace coach · privé</span>
+      <h1 style="margin-top:16px">Corrigés &amp; validation</h1>
+      <div class="obj"><b>Confidentiel —</b> bonnes réponses des quiz et grille de validation. À ne pas partager avec Moha.</div>
+    </div>
+    <div class="content" id="coachContent" style="max-width:none"></div>
+  </div>
+</main>
+
+<!-- ============ ASSISTANTS (SKILLS) ============ -->
+<main id="skillsView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Tes super-pouvoirs</span><h1 style="margin-top:12px">Assistants prêts à l'emploi</h1><div class="obj">Copie un assistant, colle-le dans une <b>nouvelle conversation Claude</b>, et l'IA devient un expert dédié (vendeur, marketeur, SAV…). Réutilisable à l'infini.</div></div>
+  <div class="content" id="skillsContent" style="max-width:720px"></div>
+</div></main>
+
+<!-- ============ CHECKLISTS ============ -->
+<main id="checklistsView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Ne rien oublier</span><h1 style="margin-top:12px">Checklists</h1><div class="obj">Coche au fur et à mesure. Tout est sauvegardé : tu retrouves ta progression à chaque visite.</div></div>
+  <div class="content" id="checklistsContent" style="max-width:720px"></div>
+</div></main>
+
+<!-- ============ ÉTUDE DE CAS ============ -->
+<main id="caseView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Exemple complet</span><h1 style="margin-top:12px">Étude de cas</h1><div class="obj">Un vrai produit déroulé étape par étape, de l'idée au lancement. Inspire-toi-en pour ton propre projet.</div></div>
+  <div class="content" id="caseContent" style="max-width:720px"></div>
+</div></main>
+
+<!-- ============ PROMPTS ============ -->
+<main id="promptsView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Réutilisable à vie</span><h1 style="margin-top:12px">Bibliothèque de prompts</h1><div class="obj">Tous les prompts de la formation, au même endroit. Cherche, copie, adapte.</div></div>
+  <input class="gloss-search" id="promptsSearch" placeholder="Chercher un prompt…">
+  <div id="promptsContent" style="margin-top:8px"></div>
+</div></main>
+
+<!-- ============ CALCULATEUR ============ -->
+<main id="calcView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Outil</span><h1 style="margin-top:12px">Calculateur de marge</h1><div class="obj">Entre tes chiffres : marge, prix conseillé et seuil de rentabilité se calculent en direct.</div></div>
+  <div class="calc-grid">
+    <label>Coût du produit (€)<input id="cCost" type="number" inputmode="decimal" value="7"></label>
+    <label>Livraison (€)<input id="cShip" type="number" inputmode="decimal" value="2"></label>
+    <label>Prix de vente (€)<input id="cPrice" type="number" inputmode="decimal" value="29.90"></label>
+    <label>Budget pub / jour (€)<input id="cAd" type="number" inputmode="decimal" value="10"></label>
+  </div>
+  <div id="calcOut" class="calc-out"></div>
+</div></main>
+
+<!-- ============ MCP ============ -->
+<main id="mcpView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Niveau supérieur</span><h1 style="margin-top:12px">Booster ton Claude (MCP)</h1><div class="obj">Donne des super-pouvoirs à Claude : qu'il agisse sur tes outils, pas seulement qu'il parle.</div></div>
+  <div class="content" style="max-width:none">
+    <p><b>MCP</b> (Model Context Protocol) est une sorte de <b>prise universelle</b> qui branche Claude à tes outils : ta boutique, ton Google Drive, le web, tes fichiers… Résultat : Claude ne fait plus que <em>répondre</em>, il <b>agit</b> — lire tes commandes Shopify, écrire dans un Google Sheet, analyser un site concurrent.</p>
+    <p>Tu ajoutes un MCP <b>une seule fois</b> dans Claude (appli bureau → Réglages → Connecteurs / MCP), et il devient une nouvelle capacité permanente.</p>
+    <div class="callout"><span class="h">Par où commencer</span>N'installe pas tout d'un coup. Commence par <b>1 ou 2</b> MCP utiles (ex. <b>Fetch</b> pour lire des pages web + <b>Shopify</b> pour ta boutique), prends-les en main, puis ajoute le reste.</div>
+    <div class="callout warn"><span class="h">Sécurité</span>Un MCP a accès à ce que tu lui autorises (tes fichiers, ta boutique…). N'installe que des serveurs <b>de confiance</b> (officiels ou de l'éditeur de l'outil), jamais un lien douteux.</div>
+  </div>
+  <div class="content" id="mcpContent" style="max-width:none"></div>
+</div></main>
+
+<!-- ============ ANNUAIRE OUTILS ============ -->
+<main id="toolsView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Annuaire</span><h1 style="margin-top:12px">Les outils</h1><div class="obj">Toutes les IA et outils e-commerce utiles, classés, avec liens et gratuit / payant.</div></div>
+  <input class="gloss-search" id="toolsSearch" placeholder="Chercher un outil…">
+  <div class="content" id="toolsContent" style="max-width:none"></div>
+</div></main>
+
+<!-- ============ PROGRESSION ============ -->
+<main id="progressView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Ton avancement</span><h1 style="margin-top:12px">Ma progression</h1><div class="obj">Coche les étapes de ton projet et débloque tes badges au fil de la formation.</div></div>
+  <div id="progressContent"></div>
+</div></main>
+
+<!-- ============ FICHE PROJET ============ -->
+<main id="ficheView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Ton livrable</span><h1 style="margin-top:12px">Ma fiche projet</h1><div class="obj">Tout ce que tu construis, réuni au même endroit. Garde-la, imprime-la : c'est ta feuille de route.</div></div>
+  <div class="fiche-actions"><button class="btn" onclick="window.print()">Imprimer / PDF</button><button class="btn ghost" id="ficheCopy">Copier le texte</button></div>
+  <div class="content" id="ficheContent" style="max-width:none"></div>
+</div></main>
+
+<!-- ============ GLOSSAIRE ============ -->
+<main id="glossView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="lv-head"><span class="eyebrow">Mémo</span><h1 style="margin-top:12px">Glossaire</h1><div class="obj">Tous les mots à connaître, expliqués simplement.</div></div>
+  <input class="gloss-search" id="glossSearch" placeholder="Chercher un mot…">
+  <div class="content" id="glossContent" style="max-width:none"></div>
+</div></main>
+
+<!-- ============ CERTIFICAT ============ -->
+<main id="certView" class="hidden"><div class="wrap">
+  <div class="lv-top"><button class="back" data-home="1">← Retour</button></div>
+  <div class="cert-actions"><button class="btn" onclick="window.print()">Imprimer mon certificat</button></div>
+  <div id="certContent"></div>
+</div></main>
+
+<div id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<!-- Composer message au coach -->
+<div id="askModal" class="modal-ov">
+  <div class="modal">
+    <div class="modal-h"><span class="eyebrow">Écris à ton coach</span><button class="modal-x" id="askClose">✕</button></div>
+    <p class="modal-sub" id="askSub">Ta question arrive directement à Mazen.</p>
+    <textarea id="askText" placeholder="Pose ta question, décris ton blocage…"></textarea>
+    <div class="modal-act"><button class="btn ghost" id="askCancel">Annuler</button><button class="btn" id="askSend">Envoyer à mon coach</button></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   LEÇONS — MAZIA · Espace Moha
+   ============================================================ */
+const LESSONS = [
+{
+ day:1, mark:"✦", title:"Comprendre l'IA et l'art de prompter",
+ tag:"Donner de bonnes instructions et obtenir exactement ce que tu veux.", duration:"25 min",
+ objective:"Donner une instruction précise à une IA et obtenir le bon résultat, du premier coup.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Comprendre ce qu'est vraiment une IA</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Apprendre la recette d'un bon prompt</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">T'entraîner sur ton propre projet</div></div>
+ </div>
+ <h2>L'IA, en une image</h2><div class="hr"></div>
+ <p>Imagine un collaborateur qui a tout lu sur internet, qui ne dort jamais, qui ne se fatigue jamais, et qui travaille pour quelques euros par mois. Une seule limite : il ne te connaît pas. <b>Il fait exactement ce que tu lui demandes — ni plus, ni moins.</b></p>
+ <p>« Écris un texte » donne un résultat banal. « Écris un texte de vente de trois phrases, ton simple, pour quelqu'un qui hésite à acheter » donne un résultat utilisable. <b>La qualité de la réponse est le reflet de la qualité de ta demande.</b></p>
+
+ <h3>Le mot-clé : <em>prompt</em></h3>
+ <p>Un <b>prompt</b>, c'est l'instruction que tu donnes à l'IA. Savoir prompter, c'est savoir demander — et c'est la compétence n°1 de cette formation. Tu n'as rien à mémoriser : tu dois apprendre à <b>bien formuler</b>.</p>
+
+ <h3>Les quatre ingrédients d'un bon prompt</h3>
+ <div class="tableWrap"><table>
+  <tr><th>Ingrédient</th><th>Exemple</th></tr>
+  <tr><td><b>Rôle</b></td><td>« Tu es un vendeur expert / un prof qui explique simplement »</td></tr>
+  <tr><td><b>Tâche</b></td><td>« Écris / explique / compare / fais une liste »</td></tr>
+  <tr><td><b>Contexte</b></td><td>« Pour un client qui hésite, dans le but de le rassurer »</td></tr>
+  <tr><td><b>Format</b></td><td>« En trois phrases / en tableau / sans mots compliqués »</td></tr>
+ </table></div>
+ <div class="callout"><span class="h">À retenir</span>Une mauvaise réponse, ce n'est presque jamais la faute de l'IA : il manque un de ces quatre ingrédients.</div>
+
+ <h3>Quatre techniques de pro</h3>
+ <ul>
+  <li><b>Donner un exemple</b> — « écris dans ce style : [colle un exemple] ». L'IA imite le ton.</li>
+  <li><b>Découper</b> — pour une tâche complexe, demande étape par étape plutôt que tout d'un coup.</li>
+  <li><b>Itérer</b> — pas besoin de tout réécrire : « plus court », « plus simple », « un autre angle ».</li>
+  <li><b>Faire corriger ton prompt</b> — « améliore ma demande pour obtenir un meilleur résultat ».</li>
+ </ul>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu écris un prompt avec les <b>4 ingrédients</b> (rôle, tâche, contexte, format) et tu obtiens, du premier coup, une réponse vraiment utilisable. Les manips ci-dessous t'y amènent en 5 minutes.</div>
+ `,
+ projet:"Ouvre Claude et crée une conversation que tu garderas toute la semaine. Donne-lui un titre clair : « Mon projet business ». Tu y reviendras à chaque leçon.",
+ manips:[
+  {title:"Ressens la différence — le prompt faible",desc:"Tape ça, regarde : c'est long et vague.",code:"Parle-moi du e-commerce."},
+  {title:"Le même, version pro (les 4 ingrédients)",desc:"Court, clair, fait pour toi. Tu vois la différence ?",code:"Tu es un prof qui explique très simplement à un débutant.\nExplique-moi ce qu'est le e-commerce en 5 phrases maximum,\nsans mots compliqués, comme si je n'y connaissais rien."},
+  {title:"Le réflexe qui fait gagner des heures",desc:"Fais corriger TES demandes par l'IA elle-même.",code:"Voici ma demande : « écris-moi un texte pour vendre un produit ».\nRéécris-la pour qu'elle soit beaucoup plus efficace, puis explique-moi\nen 2 lignes ce que tu as ajouté et pourquoi."},
+  {title:"Transforme l'IA en ton conseiller",desc:"Donne-lui ta vraie situation, sans filtre.",code:"Tu es mon conseiller business, direct et concret. Je débute, je travaille\nà côté et j'ai peu de temps. Je veux lancer une activité en ligne avec l'IA.\nDonne-moi les 5 premières actions à faire cette semaine, classées par priorité."},
+  {title:"Lance ta conversation « Mon projet business »",desc:"À garder toute la semaine — tu y reviendras à chaque leçon.",code:"On va construire mon projet ensemble sur plusieurs jours.\nRetiens ce fil : je suis débutant et je veux lancer une activité en ligne.\nÀ chaque leçon je t'apporterai une nouvelle pièce. Pour commencer,\npose-moi 5 questions simples pour mieux me connaître."}
+ ],
+ quiz:[
+  {q:"Qu'est-ce qu'un « prompt » ?",options:["Un bouton","L'instruction que tu donnes à l'IA","Le nom d'une IA","Un type d'ordinateur"],answer:1,explain:"Le prompt = ta demande. Bien prompter, c'est savoir demander."},
+  {q:"Les quatre ingrédients d'un bon prompt ?",options:["Rôle, Tâche, Contexte, Format","Bonjour, Merci, Stp, Au revoir","Titre, Image, Prix, Bouton","Vitesse, Couleur, Taille, Poids"],answer:0,explain:"Rôle + Tâche + Contexte + Format = la recette."},
+  {q:"Si la réponse de l'IA est mauvaise, le plus souvent…",options:["L'IA est cassée","Il manque un ingrédient dans ton prompt","Il faut payer plus cher","Internet est lent"],answer:1,explain:"L'IA fait ce que tu dis : une réponse faible vient d'un prompt imprécis."},
+  {q:"« Tu es un vendeur expert » — quel ingrédient ?",options:["Le format","Le contexte","Le rôle","La tâche"],answer:2,explain:"Tu donnes un rôle pour orienter le ton et l'expertise."},
+  {q:"Peux-tu améliorer une réponse sans tout réécrire ?",options:["Non, il faut recommencer","Oui, tu continues la conversation, l'IA se souvient","Seulement en payant","Seulement le matin"],answer:1,explain:"L'IA garde le contexte : tu affines en continuant."}
+ ],
+ coachNote:"Vérifier qu'il a senti la différence prompt faible/fort (manips 1-2) et créé sa conversation « Mon projet business ». Insister : on n'apprend pas par cœur, on apprend à bien demander."
+},
+{
+ day:2, mark:"✦", title:"Le paysage des IA : laquelle fait quoi",
+ tag:"Connaître les principales IA et choisir la bonne selon le besoin.", duration:"30 min",
+ objective:"Connaître une quinzaine d'IA concrètes et savoir laquelle utiliser pour chaque tâche.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Voir les IA comme une équipe de spécialistes</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Repérer les outils utiles pour vendre</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Choisir les tiens selon ton besoin</div></div>
+ </div>
+ <h2>Il n'existe pas « une » IA, mais une équipe</h2><div class="hr"></div>
+ <p>Chaque IA a sa spécialité, comme les membres d'une même équipe. La règle d'or ne change jamais : tu pars de ton <em>besoin</em> — une image, une voix, un texte — et tu choisis l'outil taillé pour ça, jamais l'inverse. Voici le panorama qui compte vraiment.</p>
+
+ <h3>Écrire, répondre, raisonner — les assistants texte</h3>
+ <div class="tableWrap"><table>
+  <tr><th>Outil</th><th>À quoi il sert</th></tr>
+  <tr><td><b>Claude</b> (Anthropic)</td><td>Rédaction, raisonnement, analyse de longs documents — ton outil principal</td></tr>
+  <tr><td><b>ChatGPT</b> (OpenAI)</td><td>Le plus connu, très polyvalent</td></tr>
+  <tr><td><b>Gemini</b> (Google)</td><td>Intégré à Google, gratuit, multimédia</td></tr>
+  <tr><td><b>Le Chat</b> (Mistral 🇫🇷)</td><td>Assistant européen, rapide</td></tr>
+  <tr><td><b>Perplexity</b></td><td>Recherche web avec <b>sources et liens à jour</b> — pour vérifier une info</td></tr>
+  <tr><td><b>Kiin</b></td><td>Boîte à outils IA tout-en-un (rédaction, plan business, images…) — pratique mais fait doublon avec Claude</td></tr>
+ </table></div>
+
+ <h3>Créer des images</h3>
+ <div class="tableWrap"><table>
+  <tr><th>Outil</th><th>À quoi il sert</th></tr>
+  <tr><td><b>Midjourney</b></td><td>Images de très haute qualité, look pro</td></tr>
+  <tr><td><b>DALL·E</b> (dans ChatGPT)</td><td>Génération simple, dans la conversation</td></tr>
+  <tr><td><b>Ideogram</b></td><td>Images avec du <b>texte lisible</b> (logos, affiches, pubs)</td></tr>
+  <tr><td><b>Adobe Firefly</b></td><td>Images pour usage commercial, dans Photoshop</td></tr>
+ </table></div>
+
+ <h3>Vidéo, voix &amp; productivité</h3>
+ <div class="tableWrap"><table>
+  <tr><th>Outil</th><th>À quoi il sert</th></tr>
+  <tr><td><b>Sora · Runway · Kling</b></td><td>Vidéos à partir d'un simple texte</td></tr>
+  <tr><td><b>HeyGen</b></td><td>Avatars qui parlent (vidéos UGC, présentateurs)</td></tr>
+  <tr><td><b>ElevenLabs</b></td><td>Voix off ultra-réalistes</td></tr>
+  <tr><td><b>Gamma</b></td><td>Présentations / slides en quelques secondes</td></tr>
+  <tr><td><b>NotebookLM</b> (Google)</td><td>Résume tes documents, en fait même des podcasts</td></tr>
+ </table></div>
+
+ <h3>Les IA qui facilitent le e-commerce (par tâche)</h3>
+ <p>Au-delà des généralistes, il existe des outils pensés pour chaque étape d'une boutique. Voici les plus utiles pour <b>démarrer</b> — chacun te fait gagner un temps fou :</p>
+ <div class="tableWrap"><table>
+  <tr><th>Ta tâche</th><th>Outil(s)</th><th>Ce que ça fait</th></tr>
+  <tr><td><b>Trouver un produit gagnant</b></td><td>Minea · Copyfy · PiPiAds</td><td>Repèrent les produits et pubs qui cartonnent déjà</td></tr>
+  <tr><td><b>Monter ta boutique en 2 min</b></td><td>DropMagic</td><td>Transforme un simple lien produit en boutique Shopify complète</td></tr>
+  <tr><td><b>Créer une page de vente</b></td><td>xPage</td><td>Génère une landing page produit conçue pour convertir</td></tr>
+  <tr><td><b>Vidéos produit &amp; pubs</b></td><td>Pippit (CapCut)</td><td>Transforme un lien produit en vidéo UGC prête à poster</td></tr>
+  <tr><td><b>Vidéos longues → shorts</b></td><td>Klap · OpusClip</td><td>Découpent une vidéo en plusieurs TikToks / Reels</td></tr>
+  <tr><td><b>Photos produit pro</b></td><td>Pebblely · Flair.ai</td><td>Mettent ton produit en scène sans studio ni photographe</td></tr>
+  <tr><td><b>Détourer une image</b></td><td>Remove.bg · Canva</td><td>Fond propre ou transparent en un clic</td></tr>
+  <tr><td><b>Écrire fiches &amp; pubs</b></td><td>Shopify Magic · Copy.ai</td><td>Descriptions produit et textes de pub en série</td></tr>
+  <tr><td><b>Visuels de pub</b></td><td>AdCreative.ai</td><td>Génère des créas pensées pour la conversion</td></tr>
+ </table></div>
+ <div class="callout"><span class="h">L'assistant intégré : Shopify Magic / Sidekick</span>Si tu utilises Shopify, son IA intégrée écrit tes descriptions, répond à tes questions sur la boutique et t'aide à la gérer — gratuitement, sans rien installer.</div>
+ <div class="callout"><span class="h">Pour plus tard, quand tu auras des ventes</span>Pas besoin de t'en occuper maintenant, mais garde en tête : <b>Klaviyo</b> (emails &amp; relances panier), <b>Gorgias / Tidio</b> (service client automatique), <b>Triple Whale</b> (analyse de tes chiffres). Ce sont des outils pour <em>faire grandir</em>, pas pour démarrer.</div>
+ <div class="callout"><span class="h">Ta boîte à outils de départ</span><b>Claude / ChatGPT</b> (textes) · <b>DropMagic / xPage</b> (boutique &amp; pages) · <b>Pebblely / Ideogram</b> (visuels) · <b>Pippit + Klap</b> (vidéos) · <b>Copyfy / Minea</b> (recherche produit). Tu n'as pas besoin de tout — le bon outil au bon moment, et commence par le gratuit.</div>
+ <div class="callout"><span class="h">Liens directs — clique pour ouvrir</span><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> · <a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a> · <a href="https://ideogram.ai" target="_blank" rel="noopener">Ideogram</a> · <a href="https://www.midjourney.com" target="_blank" rel="noopener">Midjourney</a> · <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a> · <a href="https://dropmagic.ai" target="_blank" rel="noopener">DropMagic</a> · <a href="https://www.xpage.ai" target="_blank" rel="noopener">xPage</a> · <a href="https://pippit.capcut.com" target="_blank" rel="noopener">Pippit</a> · <a href="https://klap.app" target="_blank" rel="noopener">Klap</a> · <a href="https://pebblely.com" target="_blank" rel="noopener">Pebblely</a> · <a href="https://www.remove.bg" target="_blank" rel="noopener">Remove.bg</a> · <a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a> · <a href="https://www.copyfy.io" target="_blank" rel="noopener">Copyfy</a> · <a href="https://www.shopify.com" target="_blank" rel="noopener">Shopify</a></div>
+ <div class="callout warn"><span class="h">Important</span>Le paysage bouge chaque mois. Ne retiens pas une liste par cœur — retiens le réflexe : <em>« quel est mon besoin, et quelle IA est faite pour ça ? »</em></div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>face à une tâche (un texte, une image, une recherche), tu sais <b>dire en une seconde quelle IA ouvrir</b> — et tu as créé tes 2 comptes gratuits pour la suite.</div>
+ `,
+ projet:"Crée un compte gratuit sur une IA d'image (Ideogram ou Midjourney) et une IA de recherche (Perplexity). Tu les utiliseras dans la leçon suivante.",
+ manips:[
+  {title:"Te faire conseiller la bonne IA",desc:"",code:"Je veux créer une courte vidéo de présentation d'un produit,\navec une voix off. Quelles IA me conseilles-tu pour chaque étape\n(script, voix, vidéo) et pourquoi ? Réponds simplement."},
+  {title:"Comparer deux assistants",desc:"Pose la même question à Claude ET Gemini, compare.",code:"Explique en 4 phrases simples la différence entre une image\ngénérée par IA et une vraie photo, pour un débutant."},
+  {title:"Tester la recherche avec sources",desc:"Sur Perplexity : il cite ses sources, contrairement à un chat classique.",code:"Quelles sont les 3 IA d'image les plus utilisées en ce moment ?\nDonne tes sources."},
+  {title:"Choisir selon TES besoins",desc:"Pars de tes tâches, pas des outils à la mode.",code:"Voici mes tâches de la semaine : [liste, ex : écrire des textes,\ncréer des visuels, faire une vidéo]. Pour chacune, dis quelle IA\nutiliser et pourquoi."},
+  {title:"Te construire ta « trousse » d'IA",desc:"Le résultat à garder dans ta fiche projet.",code:"Je débute en e-commerce avec peu de budget. Recommande-moi une trousse\nde 5 IA maximum (en priorité gratuites) pour couvrir : écrire, créer des\nvisuels, faire de la vidéo, chercher des infos. Pour chacune : à quoi elle\nme sert et le lien officiel."}
+ ],
+ quiz:[
+  {q:"Pour générer une IMAGE, quelle IA ?",options:["Perplexity","Midjourney","ElevenLabs","Le Chat"],answer:1,explain:"Midjourney (ou DALL·E, Ideogram) sert à créer des images."},
+  {q:"Pour une recherche web avec sources à jour ?",options:["Midjourney","Gamma","Perplexity","HeyGen"],answer:2,explain:"Perplexity répond en citant ses sources et des liens récents."},
+  {q:"Pour une voix off réaliste ?",options:["ElevenLabs","Gamma","Ideogram","Claude"],answer:0,explain:"ElevenLabs est spécialisé dans les voix réalistes."},
+  {q:"Claude et ChatGPT servent surtout à…",options:["Faire des vidéos","Écrire, expliquer et raisonner (texte)","Créer de la musique","Faire des avatars"],answer:1,explain:"Ce sont des assistants texte généralistes."},
+  {q:"La bonne façon de choisir une IA ?",options:["Prendre la plus connue","Partir de ton besoin et choisir l'outil adapté","Toutes les utiliser à la fois","Prendre la plus chère"],answer:1,explain:"On part du besoin, puis on choisit l'outil fait pour ça."}
+ ],
+ coachNote:"Vérifier qu'il a testé au moins 2 IA (manips 2-3) et créé ses comptes gratuits. Le rendre concret : un visuel sur Ideogram, une recherche sourcée sur Perplexity."
+},
+{
+ day:3, mark:"✦", title:"Enchaîner les IA : créer du contenu pro",
+ tag:"Produire texte, image, voix et vidéo — seul, sans équipe.", duration:"35 min",
+ objective:"Savoir enchaîner plusieurs IA pour produire un contenu professionnel de bout en bout.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Comprendre la chaîne : script → image → voix → vidéo</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Écrire un prompt visuel de niveau pro</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Sortir ton 1ᵉʳ contenu complet</div></div>
+ </div>
+ <h2>La chaîne de production IA</h2><div class="hr"></div>
+ <p>Le vrai pouvoir ne vient pas d'une seule IA, mais de leur <b>enchaînement</b>. Chaque outil prend en charge une étape ; toi, tu orchestres. Voici comment produire une vidéo de produit complète — sans caméra, sans studio, sans équipe :</p>
+ <div class="code mono" style="white-space:pre-wrap;color:#E8DFC9;background:#221E18;border:none">Idée → Script (Claude) → Visuels (Midjourney) → Voix off (ElevenLabs)
+     → Vidéo / avatar (Kling, HeyGen) → Montage (CapCut)</div>
+
+ <h3>Étape par étape</h3>
+ <ol>
+  <li><b>Le script</b> — Claude écrit le texte (accroche, problème, solution, appel à l'action).</li>
+  <li><b>Les visuels</b> — Midjourney ou Ideogram créent les images du produit / d'ambiance.</li>
+  <li><b>La voix</b> — ElevenLabs transforme ton script en voix off réaliste.</li>
+  <li><b>L'animation</b> — Kling anime une image, HeyGen crée un présentateur qui parle.</li>
+  <li><b>Le montage</b> — CapCut (gratuit) assemble le tout, ajoute sous-titres et musique.</li>
+ </ol>
+ <div class="callout"><span class="h">La clé : la cohérence</span>Garde le même style d'un bout à l'autre (mêmes couleurs, même ton de voix, même rythme). Un contenu cohérent paraît dix fois plus professionnel.</div>
+
+ <h3>Le secret du bon résultat : le prompt visuel</h3>
+ <p>Pour une image, sois précis : <b>sujet + style + lumière + cadrage</b>. Exemple : « bouteille de parfum sur marbre beige, lumière douce de studio, gros plan, photo réaliste, fond minimaliste ». Vague = moyen ; précis = pro.</p>
+ <div class="callout warn"><span class="h">Droits &amp; honnêteté</span>Pour vendre, tu peux utiliser des visuels IA, mais ne fais pas passer une image générée pour une vraie photo du produit que le client recevra. La confiance d'abord.</div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu as produit <b>un vrai contenu de bout en bout</b> — au minimum un script + un visuel cohérents — prêt à servir pour ta future page ou ta première vidéo.</div>
+ `,
+ projet:"Produis ton premier visuel : écris un prompt image précis (sujet + style + lumière) et génère-le sur Ideogram ou Midjourney. Garde-le pour ta future page.",
+ manips:[
+  {title:"Écrire un script vidéo complet",desc:"",code:"Tu es expert en vidéos qui vendent. Écris un script de 20 secondes\npour présenter [TON PRODUIT/IDÉE].\nStructure : Accroche (0-3s) → Problème → Solution → Preuve → Appel à l'action.\nPhrases courtes. Donne aussi 2 variantes d'accroche."},
+  {title:"Un prompt image de niveau pro",desc:"Sujet + style + lumière + cadrage.",code:"Donne-moi 3 prompts d'image détaillés (en anglais, pour Midjourney)\npour montrer [TON PRODUIT] de façon premium :\nun gros plan studio, une mise en situation, une ambiance lifestyle."},
+  {title:"Préparer la voix off",desc:"Texte court, ponctué, pour ElevenLabs.",code:"Transforme ce script en texte de voix off fluide et naturel,\navec des pauses marquées par des virgules et des points :\n[colle ton script]"},
+  {title:"Le plan de montage",desc:"Pour assembler dans CapCut.",code:"Donne-moi un plan de montage seconde par seconde pour ma vidéo\nde 20 secondes : quel visuel à quel moment, quel texte à l'écran,\noù mettre l'appel à l'action."},
+  {title:"Tout enchaîner en un seul brief",desc:"Le prompt « chef d'orchestre » : il te sort toute la chaîne d'un coup.",code:"Tu es mon directeur de création. Pour [TON PRODUIT/IDÉE], donne-moi en\nune seule réponse, prêts à l'emploi : 1) un script vidéo de 20s, 2) trois\nprompts d'image en anglais cohérents avec le script, 3) le texte de voix off,\n4) le plan de montage seconde par seconde. Garde un style cohérent partout."}
+ ],
+ quiz:[
+  {q:"La vraie force de l'IA pour le contenu, c'est…",options:["Une seule IA fait tout","Enchaîner plusieurs IA spécialisées","Ne jamais retoucher","Copier les concurrents"],answer:1,explain:"On enchaîne : script, image, voix, vidéo, montage."},
+  {q:"Pour transformer un script en voix off réaliste ?",options:["Midjourney","ElevenLabs","Perplexity","Gamma"],answer:1,explain:"ElevenLabs génère des voix naturelles."},
+  {q:"Un bon prompt d'image contient surtout…",options:["Un seul mot","Sujet + style + lumière + cadrage","Le prix","Ton nom"],answer:1,explain:"Plus c'est précis, plus le rendu est professionnel."},
+  {q:"Qu'est-ce qui rend un contenu « pro » ?",options:["Beaucoup d'effets","La cohérence du style d'un bout à l'autre","La longueur","Le hasard"],answer:1,explain:"Mêmes couleurs, même ton, même rythme = rendu pro."},
+  {q:"Quel outil gratuit pour le montage final ?",options:["CapCut","ElevenLabs","Kling","Photoshop"],answer:0,explain:"CapCut est gratuit et simple pour assembler, sous-titrer, ajouter de la musique."}
+ ],
+ coachNote:"Objectif concret : qu'il sorte 1 visuel IA correct. S'il accroche, lui faire générer une voix ElevenLabs sur son script. Bien insister sur la cohérence de style et l'honnêteté visuelle (pas de fausse photo produit)."
+},
+{
+ day:4, mark:"✦", title:"L'IA, ton assistant business au quotidien",
+ tag:"Gagner des heures : écrire, organiser, calculer, décider.", duration:"30 min",
+ objective:"Utiliser l'IA comme un employé qui te fait gagner du temps sur les tâches réelles d'une activité.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Repérer les 6 tâches que l'IA peut t'enlever</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Configurer ton assistant attitré</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Déléguer une vraie corvée de ta semaine</div></div>
+ </div>
+ <h2>Ton employé qui ne dort jamais</h2><div class="hr"></div>
+ <p>Toute activité, c'est une montagne de petites tâches répétitives. L'IA peut t'en enlever la moitié des épaules — sans pause, sans fatigue, sans salaire. Voici les six usages les plus rentables :</p>
+ <ol>
+  <li><b>Écrire</b> — annonces, descriptions, réponses clients, posts.</li>
+  <li><b>Traduire &amp; corriger</b> — vendre à l'étranger, zéro faute avant d'envoyer.</li>
+  <li><b>Résumer &amp; expliquer</b> — un contrat, un mail compliqué : « résume en 3 points ».</li>
+  <li><b>Organiser &amp; planifier</b> — ta semaine, tes priorités, ta to-do.</li>
+  <li><b>Calculer &amp; analyser</b> — marges, prix, comparaisons de scénarios.</li>
+  <li><b>Brainstormer &amp; décider</b> — noms de marque, idées, avantages/inconvénients.</li>
+ </ol>
+ <div class="callout warn"><span class="h">Le seul piège</span>Vérifie TOUJOURS les calculs et les chiffres à la main. C'est le seul domaine où l'IA peut se tromper avec assurance.</div>
+
+ <h3>Créer un assistant réutilisable</h3>
+ <p>Plutôt que de tout réexpliquer à chaque fois, donne-lui une fois pour toutes son rôle et ton contexte. Il devient ton assistant attitré pour toute une mission.</p>
+ <div class="callout"><span class="h">Le réflexe à ancrer</span>Avant chaque tâche « administrative », demande-toi : <em>« est-ce que l'IA peut me faire un premier jet ? »</em> La réponse est presque toujours oui — tu ne fais plus que relire et valider.</div>
+
+ <h3>Aller plus loin : l'automatisation</h3>
+ <p>Des outils comme <b>Make</b>, <b>Zapier</b> ou <b>n8n</b> connectent tes applis entre elles et déclenchent l'IA automatiquement (ex : un client commande → un email personnalisé part tout seul). On n'en a pas besoin tout de suite, mais retiens que ça existe : c'est le niveau « machine à vendre ».</p>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu as <b>délégué une vraie corvée</b> de ta semaine à l'IA et configuré ton <b>assistant attitré</b> — et tu peux dire combien de temps tu as gagné.</div>
+ `,
+ projet:"Choisis une vraie corvée de ta semaine (un message, une liste, un texte) et délègue-la entièrement à l'IA. Note le temps gagné — c'est ça, ton nouveau quotidien.",
+ manips:[
+  {title:"Répondre à un client mécontent",desc:"",code:"Un client est énervé : sa commande est en retard.\nÉcris une réponse polie, calme, qui s'excuse et propose une solution.\nCourt et humain."},
+  {title:"Calcul de marge (à revérifier à la main)",desc:"",code:"J'achète un produit 6€, livraison 2€, je le vends 24€.\nCalcule : coût total, bénéfice par vente, marge en %. Montre le détail."},
+  {title:"Créer ton assistant attitré",desc:"À réutiliser toute la semaine.",code:"À partir de maintenant tu es mon assistant business.\nMon projet : [résume-le]. Mon objectif : [dis-le].\nRéponds toujours simplement, concrètement, en français.\nDis-moi que tu as bien compris, puis attends mes questions."},
+  {title:"Planifier ta semaine",desc:"",code:"Voici mes tâches de la semaine : [liste-les en vrac].\nOrganise-les par priorité et propose-moi un planning réaliste\nsur 5 jours, en gardant du temps pour apprendre."},
+  {title:"Le réflexe pro : fais-toi poser des questions",desc:"Niveau supérieur — l'IA t'interroge AVANT de répondre, le résultat est 10× meilleur.",code:"Avant de répondre à mes prochaines demandes, prends l'habitude\nde me poser 2-3 questions si un détail te manque. Ne devine pas :\nclarifie d'abord, puis donne la meilleure réponse possible.\nConfirme que tu as compris cette règle."}
+ ],
+ quiz:[
+  {q:"Pour quel type de tâche faut-il TOUJOURS vérifier l'IA ?",options:["Les traductions","Les calculs et les chiffres","Les annonces","Les résumés"],answer:1,explain:"L'IA peut se tromper sur les chiffres : recalcule ce qui compte."},
+  {q:"Achat 6€ + livraison 2€, vendu 24€ → bénéfice par vente ?",options:["24€","18€","16€","6€"],answer:2,explain:"24 − (6+2) = 16€, avant les autres frais (pub, paiement)."},
+  {q:"Le bon réflexe avant une tâche administrative ?",options:["La faire vite seul","Se demander : l'IA peut-elle me faire un premier jet ?","L'ignorer","Attendre demain"],answer:1,explain:"Presque toujours oui : l'IA fait le brouillon, toi tu valides."},
+  {q:"À quoi servent Make, Zapier ou n8n ?",options:["À créer des images","À connecter tes applis et automatiser des actions","À écrire des romans","À héberger un site"],answer:1,explain:"Ils automatisent : un événement déclenche une action (ex : email auto)."},
+  {q:"Créer un « assistant réutilisable », c'est…",options:["Acheter un robot","Donner une fois son rôle et ton contexte à l'IA","Réexpliquer à chaque message","Inutile"],answer:1,explain:"Tu le configures une fois, il reste ton assistant pour toute la mission."}
+ ],
+ coachNote:"Vérifier qu'il a délégué une vraie tâche (projet) et configuré son assistant attitré (manip 3). Marge manip 2 = 16€ soit 66,7% du prix. L'automatisation : juste semer l'idée, ne pas approfondir maintenant."
+},
+{
+ day:5, mark:"✦", title:"Le commerce digital : gagner en ligne",
+ tag:"Toutes les façons de créer du revenu sur internet.", duration:"30 min",
+ objective:"Connaître les grands modèles de revenu en ligne et choisir celui qui te correspond.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Découvrir les 5 façons de gagner en ligne</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Voir laquelle correspond à ta situation</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Choisir ton modèle de départ</div></div>
+ </div>
+ <h2>Vendre en ligne ne se résume pas à une boutique</h2><div class="hr"></div>
+ <p>Le commerce digital, ce sont toutes les manières de gagner sa vie sur internet — et il en existe cinq grandes familles. Bonne nouvelle : l'IA te donne un coup de main dans chacune.</p>
+ <div class="tableWrap"><table>
+  <tr><th>Modèle</th><th>Tu vends…</th><th>Mise de départ · délai</th></tr>
+  <tr><td><b>Produits physiques</b></td><td>Des objets (stock, dropshipping ou ta marque)</td><td>Faible à moyenne · moyen</td></tr>
+  <tr><td><b>Produits digitaux</b></td><td>Ebooks, modèles, formations, presets</td><td>Quasi nulle · marge énorme</td></tr>
+  <tr><td><b>Services / freelance</b></td><td>Ton temps et tes compétences (avec l'IA, tu livres plus vite)</td><td>Nulle · revenus rapides</td></tr>
+  <tr><td><b>Affiliation</b></td><td>Les produits des autres (commission)</td><td>Nulle · lent au début</td></tr>
+  <tr><td><b>Créateur de contenu</b></td><td>Ton audience (pub, sponsors, abonnements)</td><td>Nulle · long mais puissant</td></tr>
+ </table></div>
+
+ <h3>Lequel choisir quand on débute ?</h3>
+ <ul>
+  <li><b>Peu d'argent, résultats rapides</b> → service / freelance (rédaction, visuels, montage… boostés par l'IA).</li>
+  <li><b>Tu veux du passif et de la marge</b> → produit digital (tu le crées une fois, tu le vends mille fois).</li>
+  <li><b>Tu veux une vraie boutique</b> → dropshipping pour apprendre, puis ta marque.</li>
+ </ul>
+ <div class="callout"><span class="h">Le super-pouvoir de l'IA</span>Elle abaisse la barrière d'entrée partout : tu rédiges, conçois, traduis et produis du contenu que seule une équipe pouvait faire avant. Un débutant outillé par l'IA va plus vite qu'un pro sans IA.</div>
+ <div class="callout warn"><span class="h">Conseil</span>Ne disperse pas ton énergie : choisis UN modèle pour commencer, va au bout, puis diversifie. La concentration bat l'éparpillement.</div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu as <b>choisi UN modèle de départ</b> et tu sais l'expliquer en une phrase : « je choisis ___ parce que ___ ».</div>
+ `,
+ projet:"Choisis ton modèle de départ (service, produit digital, ou boutique) et écris en une phrase pourquoi il te correspond. C'est la fondation de ton projet.",
+ manips:[
+  {title:"Te faire conseiller un modèle",desc:"",code:"Tu es conseiller en business en ligne. Je débute, j'ai peu de budget\net je veux des premiers revenus assez vite. Compare pour moi\nservice/freelance, produit digital et dropshipping :\navantages, inconvénients, et lequel tu me conseilles. Simple et concret."},
+  {title:"Explorer le produit digital",desc:"",code:"Donne-moi 5 idées de produits digitaux simples qu'un débutant\npeut créer avec l'IA et vendre (ex : modèles, guides, presets).\nPour chacun : à qui ça s'adresse et le prix conseillé."},
+  {title:"Explorer le freelance + IA",desc:"",code:"Quels services un débutant peut-il vendre en utilisant l'IA\npour livrer vite (rédaction, visuels, montage, traduction…) ?\nDonne 5 idées avec un tarif de départ réaliste."},
+  {title:"Décider avec lucidité",desc:"",code:"Pose-moi 5 questions sur ma situation (temps, budget, goûts),\npuis recommande-moi LE modèle de commerce digital le plus adapté,\nen expliquant pourquoi."},
+  {title:"Ton plan de revenus 90 jours",desc:"Le passage à l'action : un objectif chiffré et réaliste.",code:"J'ai choisi ce modèle : [LE TIEN]. Construis-moi un plan réaliste\nsur 90 jours pour atteindre mes 10 premières ventes : objectif par mois,\n3 actions clés par mois, et le seul chiffre à suivre pour savoir si j'avance.\nReste réaliste pour un débutant avec peu de temps."}
+ ],
+ quiz:[
+  {q:"Quel modèle a la marge la plus élevée et un coût quasi nul ?",options:["Produits physiques","Produits digitaux","Affiliation","Dropshipping"],answer:1,explain:"Un produit digital se crée une fois et se revend à l'infini."},
+  {q:"Pour des revenus rapides avec peu de budget ?",options:["Créateur de contenu","Service / freelance boosté par l'IA","Marque propre","Affiliation"],answer:1,explain:"Tu vends ton temps/tes compétences, livrés plus vite grâce à l'IA."},
+  {q:"L'affiliation, c'est vendre…",options:["Tes propres produits","Les produits des autres contre une commission","Ton temps","Ta marque"],answer:1,explain:"Tu touches une commission sur les ventes que tu génères."},
+  {q:"Le super-pouvoir de l'IA pour le débutant ?",options:["Elle garantit le succès","Elle abaisse la barrière d'entrée partout","Elle remplace le client","Elle paie la pub"],answer:1,explain:"Elle te permet de produire ce qui demandait une équipe avant."},
+  {q:"Le meilleur conseil quand on démarre ?",options:["Tout faire en même temps","Choisir UN modèle et aller au bout","Copier dix concurrents","Attendre"],answer:1,explain:"La concentration bat l'éparpillement : un modèle, jusqu'au bout."}
+ ],
+ coachNote:"Sortie attendue : Moha a choisi UN modèle de départ et sait dire pourquoi (projet). C'est structurant pour toute la suite. S'il hésite, faire la manip 4 ensemble."
+},
+{
+ day:6, mark:"✦", title:"Trouver et valider ton idée",
+ tag:"Choisir un produit ou un service, et vérifier qu'il y a une demande.", duration:"30 min",
+ objective:"Choisir une idée ET vérifier qu'il existe une vraie demande, avant d'investir du temps ou de l'argent.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Passer une idée aux 5 critères</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Choisir une niche qui te parle</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Vérifier la demande gratuitement</div></div>
+ </div>
+ <h2>Valider d'abord, se lancer ensuite</h2><div class="hr"></div>
+ <div class="callout warn"><span class="h">L'erreur n°1</span>S'enthousiasmer pour une idée « parce qu'elle est cool » et la lancer sans s'assurer que des gens la veulent — et sont prêts à payer pour. On valide <b>avant</b>, jamais après.</div>
+ <h3>Les cinq critères d'une bonne idée</h3>
+ <ol>
+  <li><b>Elle résout un problème</b> ou crée une vraie envie.</li>
+  <li><b>Elle n'est pas trouvable</b> au coin de la rue (sinon pourquoi toi ?).</li>
+  <li><b>Bonne marge</b> : vendable au moins 3× son coût (produit), ou bien valorisée (service).</li>
+  <li><b>Réalisable</b> avec tes moyens actuels.</li>
+  <li><b>Demande existante</b> : des gens la cherchent ou l'achètent déjà.</li>
+ </ol>
+ <div class="callout"><span class="h">Règle d'or</span>Une idée « moyenne » sur un public passionné bat une idée « géniale » sans audience.</div>
+ <h3>La niche : un public précis</h3>
+ <p>Une niche, c'est un groupe de gens avec un point commun fort : sportifs, jeunes parents, passionnés de déco… Plus ils sont passionnés, plus c'est facile de leur vendre. Une niche <em>qui te parle</em> te donne une longueur d'avance.</p>
+ <h3>Vérifier la demande — gratuitement</h3>
+ <ul>
+  <li>Des gens en parlent ? → TikTok, Reddit, groupes Facebook</li>
+  <li>D'autres le vendent déjà ? → bon signe : il y a un marché</li>
+  <li>On le cherche sur Google ? → un besoin réel existe</li>
+ </ul>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu as <b>UNE idée</b> qui passe les 5 critères, confirmée par des signaux concrets (vues, ventes, recherches), et ton <b>client type décrit en 2 phrases</b>.</div>
+ `,
+ projet:"Arrête une idée précise (produit ou service) et décris en deux phrases ton client type : qui il est, son problème principal. C'est le cœur de ton projet.",
+ manips:[
+  {title:"Générer des idées ciblées",desc:"Pars d'une niche qui te plaît.",code:"Tu es expert en business en ligne. Pour la niche [TA NICHE],\npropose 7 idées (produits ou services) à vendre. Pour chacune :\nproblème résolu, prix conseillé, et niveau de difficulté."},
+  {title:"Filtrer avec les 5 critères",desc:"",code:"Prends mes 3 idées préférées. Note chacune sur 5 pour :\nrésout un problème, rareté, marge, réalisable pour un débutant,\ndemande existante. Total /25 et classement."},
+  {title:"Vérifier la demande réelle",desc:"",code:"Pour [TON IDÉE], donne un plan en 4 étapes pour vérifier\nGRATUITEMENT s'il y a une vraie demande : où chercher, quoi taper,\nquels signaux regardent les pros."},
+  {title:"Définir ton client type",desc:"",code:"Décris le client type de [TON IDÉE] : qui il est, son problème\nprincipal, ce qui le ferait hésiter, et l'argument qui le ferait passer\nà l'achat."},
+  {title:"Ton test de demande en 48h",desc:"Le réflexe d'entrepreneur : valider avec du concret, pas avec ton avis.",code:"Donne-moi un test concret à faire en 48h pour vérifier que des gens\nveulent vraiment [TON IDÉE], sans dépenser d'argent : quoi publier ou\ndemander, où, à qui, et quel résultat me dirait OUI on continue / NON on change."}
+ ],
+ quiz:[
+  {q:"La plus grosse erreur du débutant ?",options:["Choisir une idée sans valider la demande","Faire trop de pub","Vendre trop cher","Avoir trop d'idées"],answer:0,explain:"On valide qu'il existe une demande AVANT de se lancer."},
+  {q:"Une « bonne marge » produit = vendre au moins…",options:["1,5× le coût","2× le coût","3× le coût","10× le coût"],answer:2,explain:"Au moins 3× pour absorber la pub et les frais et garder du bénéfice."},
+  {q:"Pourquoi une niche qui te parle est un avantage ?",options:["C'est moins cher","Tu comprends mieux les besoins du public","C'est plus joli","Pas de concurrence"],answer:1,explain:"Tu sais quoi proposer et quoi dire : longueur d'avance."},
+  {q:"Une idée doit surtout…",options:["Être à la mode","Résoudre un problème ou créer une vraie envie","Être compliquée","Coûter cher"],answer:1,explain:"Le problème résolu = la raison d'acheter."},
+  {q:"Où vérifier gratuitement la demande ?",options:["Nulle part","TikTok, Reddit, groupes Facebook, recherches Google","Seulement en payant","En demandant à des amis"],answer:1,explain:"Ces signaux gratuits montrent si les gens s'y intéressent déjà."}
+ ],
+ coachNote:"Sortie : 1 idée arrêtée + client type décrit (projet + manip 4). Socle des leçons 7-8-9. S'il n'a rien, faire les manips ensemble avant d'avancer."
+},
+{
+ day:7, mark:"✦", title:"Fournisseurs, prix &amp; marges",
+ tag:"Sourcer, fixer un prix juste, ne jamais vendre à perte.", duration:"35 min",
+ objective:"Savoir où trouver un produit ou cadrer un service, et fixer un prix qui te laisse un vrai bénéfice.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Savoir où sourcer ton produit</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Calculer ton prix avec la règle ×3</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Fixer un prix qui te laisse un bénéfice</div></div>
+ </div>
+ <h2>D'où vient le produit ?</h2><div class="hr"></div>
+ <p>Pour un produit physique, tu as trois sources : <b>AliExpress</b> (le plus connu, idéal en dropshipping), les <b>grossistes</b> (par lots, prix plus bas), ou un <b>fabricant</b> (pour ta propre marque, plus tard). Pour un service, ta source, c'est toi — démultiplié par l'IA.</p>
+ <h3>Évaluer un fournisseur — la check-list</h3>
+ <ul>
+  <li>Beaucoup de commandes et de bons avis ?</li>
+  <li>Photos réelles, fiche claire, réponses rapides ?</li>
+  <li>Délais de livraison réalistes ?</li>
+  <li>Commande un échantillon avant de vendre en vrai.</li>
+ </ul>
+
+ <h2>Fixer ton prix</h2><div class="hr"></div>
+ <p>Le prix ne se devine pas, il se calcule — puis on l'arrondit malin.</p>
+ <div class="tableWrap"><table>
+  <tr><th>Étape</th><th>Exemple</th></tr>
+  <tr><td>Coût total (produit + livraison)</td><td>8€</td></tr>
+  <tr><td>× 3 (règle de base)</td><td>24€</td></tr>
+  <tr><td>Marge avant pub</td><td>16€</td></tr>
+  <tr><td>Prix psychologique</td><td><b>24,90€</b></td></tr>
+ </table></div>
+ <div class="callout"><span class="h">Pourquoi ×3 ?</span>Parce qu'il faut financer la <b>pub</b> (souvent ⅓ du prix), les frais (paiement, Shopify) et garder un bénéfice. Vendre ×1,5, c'est travailler à perte une fois la pub payée.</div>
+ <h3>Et pour un service ?</h3>
+ <p>Tu fixes ton prix sur la <b>valeur</b> apportée, pas sur tes heures. « Je refais ton site » a plus de valeur que « 2h de travail ». Préfère un <b>forfait clair</b> à un taux horaire : le client sait ce qu'il paie, et l'IA te fait gagner du temps sans baisser ton prix.</p>
+ <div class="callout warn"><span class="h">Le piège du prix bas</span>Brader ses prix attire les pires clients et empêche de financer la pub. Mieux vaut moins de ventes mieux margées que beaucoup de ventes à perte.</div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu as <b>un prix calculé et assumé</b> : une marge qui finance ta pub ET te laisse un vrai bénéfice — pas un prix « au pif ».</div>
+ `,
+ projet:"Calcule le prix de ton offre : pars du coût, applique la règle ×3 (ou la valeur pour un service), et fixe un prix psychologique. Note-le dans ton projet.",
+ manips:[
+  {title:"Calculer ton prix complet",desc:"Puis revérifie à la main.",code:"Mon produit me coûte [X]€ (produit + livraison). Calcule un prix\nde vente avec la règle ×3, montre la marge avant pub, et propose\nun prix psychologique. Détaille le calcul."},
+  {title:"Évaluer un fournisseur",desc:"",code:"Donne-moi une check-list de 8 points pour juger si un fournisseur\nAliExpress est fiable avant de commander, et 3 signaux d'alerte\nqui doivent me faire fuir."},
+  {title:"Écrire au fournisseur",desc:"",code:"Écris un message court et pro (en anglais) pour demander à un\nfournisseur : délai de livraison, prix par lot de 50, et un échantillon."},
+  {title:"Fixer le prix d'un service",desc:"",code:"Je veux vendre [TON SERVICE]. Aide-moi à fixer un prix au forfait\nbasé sur la valeur (pas sur mes heures). Propose 3 niveaux de prix\n(basique, standard, premium) avec ce que contient chacun."},
+  {title:"Simule 3 scénarios de prix",desc:"Niveau supérieur — vois l'impact d'un prix sur ton bénéfice avant de décider.",code:"Mon produit me coûte [X]€ tout compris, ma pub me coûte environ [Y]€\npar vente. Simule 3 prix de vente (bas, moyen, haut) : pour chacun,\ndonne le bénéfice net par vente, la marge en %, et le risque. Termine\npar le prix que tu me conseilles et pourquoi. Présente en tableau."}
+ ],
+ quiz:[
+  {q:"La règle de base pour fixer un prix produit ?",options:["× 1,2 le coût","× 3 le coût","Le même prix que le coût","Au hasard"],answer:1,explain:"×3 finance la pub, les frais et laisse un bénéfice."},
+  {q:"Pourquoi vendre ×1,5 est dangereux ?",options:["C'est trop cher","On travaille à perte une fois la pub payée","C'est illégal","Les clients fuient"],answer:1,explain:"La pub mange souvent un tiers du prix : sans marge, tu perds."},
+  {q:"Avant de vendre un produit fournisseur, on…",options:["Commande un échantillon","Vend tout de suite","Change de métier","Baisse le prix"],answer:0,explain:"Tester l'échantillon évite les mauvaises surprises de qualité."},
+  {q:"Pour un service, on fixe le prix sur…",options:["Le nombre d'heures","La valeur apportée au client","Le prix du voisin","Le hasard"],answer:1,explain:"La valeur perçue compte plus que le temps passé."},
+  {q:"Le piège du prix trop bas ?",options:["Trop de bénéfice","Il attire de mauvais clients et empêche de financer la pub","Rien","Trop de ventes"],answer:1,explain:"Mieux vaut bien marger que vendre beaucoup à perte."}
+ ],
+ coachNote:"Sortie : un prix calculé et assumé (projet). Vérifier qu'il comprend le ×3 et le rôle de la pub dans le prix. Pour un service, l'orienter forfait/valeur, pas taux horaire."
+},
+{
+ day:8, mark:"✦", title:"Construire ta boutique et tes pages",
+ tag:"Une page produit qui inspire confiance et fait acheter.", duration:"35 min",
+ objective:"Monter une présence en ligne propre : page produit, pages de confiance, bases légales.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Monter ta boutique Shopify sans coder</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Construire une page produit qui convertit</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Mettre tes pages de confiance &amp; légales</div></div>
+ </div>
+ <h2>Shopify : une boutique sans coder</h2><div class="hr"></div>
+ <p>Shopify monte ta boutique <b>sans écrire une seule ligne de code</b> : tu choisis un thème, tu ajoutes tes produits, tu branches le paiement. En quelques heures, ta boutique est en ligne. C'est le standard pour démarrer sérieusement.</p>
+ <h3>Les cinq pièces d'une boutique qui vend</h3>
+ <ol>
+  <li><b>L'accueil</b> — la première impression, propre et claire.</li>
+  <li><b>La page produit</b> — celle qui fait acheter (la plus importante).</li>
+  <li><b>Le paiement</b> — simple et rassurant.</li>
+  <li><b>Les pages de confiance</b> — livraison, retours, contact.</li>
+  <li><b>Le design</b> — soigné = sérieux. Un site négligé = pas d'achat.</li>
+ </ol>
+ <h3>Anatomie d'une page produit qui convertit</h3>
+ <ol>
+  <li><b>Titre clair</b> : ce que c'est + le bénéfice.</li>
+  <li><b>Belles photos</b> : plusieurs angles, le produit en situation.</li>
+  <li><b>Prix</b> bien visible.</li>
+  <li><b>Bouton d'achat</b> évident.</li>
+  <li><b>Bénéfices</b> avant caractéristiques : « te fait gagner 30 min » &gt; « fonction X ».</li>
+  <li><b>Avis clients</b> : la preuve sociale, on achète ce que d'autres ont aimé.</li>
+  <li><b>Réponses aux peurs</b> : livraison, garantie, retours.</li>
+  <li><b>FAQ</b>.</li>
+ </ol>
+ <div class="callout"><span class="h">Règle clé</span>On n'achète pas un produit, on achète <em>le résultat</em> qu'il apporte. Et l'IA peut écrire toute ta page : titre, description, avis, FAQ.</div>
+
+ <h3>Les bases légales (à ne pas négliger)</h3>
+ <p>En France, ton site doit afficher : <b>mentions légales</b>, <b>conditions générales de vente (CGV)</b>, <b>politique de retour/remboursement</b> et une mention sur les <b>cookies/données (RGPD)</b>. Ça rassure le client ET ça te protège. L'IA peut t'en rédiger une première version — à faire vérifier ensuite.</p>
+ <div class="callout warn"><span class="h">Important</span>Ces textes sont obligatoires pour vendre légalement. Ne les copie pas n'importe où : adapte-les à ton activité.</div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>ta <b>boutique Shopify existe</b> avec 1 produit test, sa page rédigée par l'IA (titre, bénéfices, FAQ) et un <b>brouillon de pages légales</b> en place.</div>
+ `,
+ projet:"Crée ton compte Shopify (essai gratuit) et ajoute un produit test avec un titre et une description écrits par l'IA. Tu n'achètes rien : tu construis.",
+ manips:[
+  {title:"Le plan de ta page produit",desc:"",code:"Tu es expert e-commerce. Donne le plan détaillé, section par section,\nd'une page produit qui convertit pour [TON OFFRE], pour [TON CLIENT].\nPour chaque section, dis quoi y mettre."},
+  {title:"Titre + description qui vendent",desc:"",code:"Écris pour [TON OFFRE] : 1) un titre clair avec le bénéfice principal ;\n2) une description de 100 mots centrée sur les bénéfices, ton simple,\npour [TON CLIENT]."},
+  {title:"Caractéristiques → bénéfices",desc:"",code:"Voici 4 caractéristiques : [liste]. Transforme chacune en un bénéfice\nconcret (ce que ça change pour le client)."},
+  {title:"Brouillon de tes pages légales",desc:"À faire vérifier ensuite.",code:"Rédige un premier brouillon, pour une petite boutique en ligne française,\nde : mentions légales, politique de retour et de remboursement.\nIndique-moi les infos que je dois compléter moi-même."},
+  {title:"Génère ta page produit complète d'un coup",desc:"Niveau supérieur — un seul prompt te sort toute la page prête à coller.",code:"Tu es copywriter e-commerce. Pour [TON OFFRE], destinée à [TON CLIENT],\nécris la PAGE PRODUIT complète, prête à coller dans Shopify : titre,\nsous-titre, 5 bénéfices en bullet points, un paragraphe émotionnel,\nles réponses aux 4 peurs (livraison, qualité, retour, prix), une FAQ\nde 5 questions, et le texte du bouton d'achat. Ton simple et chaleureux."}
+ ],
+ quiz:[
+  {q:"La page la plus importante d'une boutique ?",options:["L'accueil","La page produit","Le contact","Le panier"],answer:1,explain:"C'est elle qui transforme un visiteur en acheteur."},
+  {q:"Lequel est un BÉNÉFICE (pas une caractéristique) ?",options:["Batterie 5000 mAh","Te fait gagner 30 min par jour","Couleur noire","Poids 200 g"],answer:1,explain:"Le bénéfice = ce que ça change pour le client."},
+  {q:"Qu'est-ce qui rassure le plus et fait vendre ?",options:["Un prix élevé","Les avis clients (preuve sociale)","Beaucoup de texte","Une seule photo"],answer:1,explain:"On achète plus facilement ce que d'autres ont aimé."},
+  {q:"En France, un site qui vend doit afficher…",options:["Rien de spécial","Mentions légales, CGV, retours, RGPD","Seulement un email","Seulement le prix"],answer:1,explain:"Ces pages sont obligatoires : elles protègent le client et toi."},
+  {q:"Shopify permet de…",options:["Coder un site de zéro","Créer une boutique sans coder","Faire de la pub gratuite","Trouver des fournisseurs"],answer:1,explain:"Tu montes ta boutique sans aucune ligne de code."}
+ ],
+ coachNote:"Action : compte Shopify créé + 1 produit test avec contenu IA (projet). Le rassurer sur le légal : brouillon IA OK pour démarrer, mais à adapter/vérifier. Débloquer ensemble si l'essai Shopify coince."
+},
+{
+ day:9, mark:"✦", title:"Marketing &amp; acquisition avec l'IA",
+ tag:"Attirer des visiteurs et les transformer en clients.", duration:"35 min",
+ objective:"Produire, avec l'IA, des contenus qui attirent du trafic et le convertissent en ventes.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Comprendre gratuit (organique) vs payant (pub)</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Maîtriser le hook et la méthode AIDA</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Produire ton 1ᵉʳ contenu prêt à publier</div></div>
+ </div>
+ <h2>Sans visiteurs, pas de ventes</h2><div class="hr"></div>
+ <div class="callout"><span class="h">La vérité 20/80</span>Le produit, c'est 20 % du travail. Attirer les bons visiteurs, c'est <b>80 %</b>. Voilà pourquoi le marketing est décisif.</div>
+ <h3>Deux façons d'attirer</h3>
+ <p><b>Le gratuit (organique)</b> — du contenu (TikTok, Reels, posts) que les gens regardent sans payer. Lent mais durable ; on commence par là.</p>
+ <p><b>Le payant (la pub)</b> — tu paies Meta / TikTok pour cibler. Rapide, mais il faut un budget et savoir lire les résultats.</p>
+ <h3>Le secret : l'accroche (hook)</h3>
+ <p>Les 3 premières secondes décident de tout. Un bon hook pose un problème (« Tu en as marre de… »), crée la curiosité, ou montre un résultat.</p>
+ <div class="code mono" style="white-space:pre-wrap;color:#E8DFC9;background:#221E18;border:none">Accroche (0-3s) → Problème → Solution → Preuve → Appel à l'action</div>
+ <h3>La méthode AIDA pour tout texte de vente</h3>
+ <ul>
+  <li><b>A</b>ttention — une accroche qui arrête le scroll</li>
+  <li><b>I</b>ntérêt — tu parles de son problème</li>
+  <li><b>D</b>ésir — tu montres le résultat</li>
+  <li><b>A</b>ction — tu dis quoi faire</li>
+ </ul>
+ <h3>Être trouvé sur Google (SEO, en 1 minute)</h3>
+ <p>Le <b>SEO</b>, c'est apparaître quand les gens cherchent. La base : écrire des pages et articles qui répondent à leurs questions, avec les mots qu'ils tapent vraiment. L'IA t'aide à trouver ces mots et à rédiger.</p>
+ <div class="callout"><span class="h">L'IA fait le gros du travail</span>Script → Claude · voix → ElevenLabs · vidéo → Kling/HeyGen · visuels → Midjourney · pub → Claude. Tu produis du contenu pro sans équipe.</div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>tu as <b>1 script vidéo + 1 pub</b> prêts à publier, et tu sais dire en un coup d'œil si une pub est <b>rentable</b> ou pas.</div>
+ `,
+ projet:"Produis un script de vidéo et un texte de pub pour ton offre, avec l'IA. Tu as maintenant de quoi faire ta première publication.",
+ manips:[
+  {title:"Script de vidéo courte",desc:"Doit marcher même sans le son.",code:"Tu es expert en vidéos qui vendent. Écris un script de 20 secondes\npour [TON OFFRE], public [TON CLIENT].\nStructure : Accroche → Problème → Solution → Preuve → Appel à l'action.\nPhrases courtes. Donne 3 accroches différentes."},
+  {title:"Une pub (méthode AIDA)",desc:"",code:"Écris une publicité pour [TON OFFRE] en suivant AIDA. Ton simple\net direct, pour [TON CLIENT]. Termine par un appel à l'action clair."},
+  {title:"7 idées de contenus gratuits",desc:"",code:"Donne 7 idées de posts/vidéos GRATUITS pour faire connaître\n[TON OFFRE]. Pour chacun : l'angle et l'accroche."},
+  {title:"Budget pub & rentabilité",desc:"",code:"Explique simplement comment savoir si une pub est rentable.\nExemple chiffré : si je dépense 10€/jour et que je gagne 12€ de\nbénéfice par vente, combien de ventes pour être rentable ?"},
+  {title:"Transforme 1 idée en 1 semaine de contenu",desc:"Niveau supérieur — l'usine à contenu qui te fait gagner des heures.",code:"À partir de cette idée : [TON ANGLE/PRODUIT], crée-moi un plan de\n7 jours de contenu pour [PLATEFORME]. Pour chaque jour : le format,\nl'accroche exacte des 3 premières secondes, le message clé et l'appel\nà l'action. Mélange valeur, preuve et vente douce (règle 80/20)."}
+ ],
+ quiz:[
+  {q:"Le produit représente environ quelle part du travail ?",options:["80 %","50 %","20 %","100 %"],answer:2,explain:"Le produit ≈ 20 % ; attirer les visiteurs ≈ 80 %. Sans trafic, la meilleure boutique fait 0 vente."},
+  {q:"À quoi sert l'accroche (hook) ?",options:["À conclure","À accrocher dans les 3 premières secondes","À montrer le prix","À remercier"],answer:1,explain:"Les 3 premières secondes décident si la personne reste."},
+  {q:"AIDA signifie…",options:["Acheter, Investir, Décider, Agir","Attention, Intérêt, Désir, Action","Annonce, Image, Détail, Achat","Audience, Idée, Données, Argent"],answer:1,explain:"La structure classique d'un texte qui vend."},
+  {q:"Le SEO, c'est…",options:["Payer de la pub","Apparaître quand les gens cherchent sur Google","Envoyer des emails","Faire des vidéos"],answer:1,explain:"Tu réponds aux questions des gens avec les mots qu'ils tapent."},
+  {q:"Avec peu de budget, on commence par…",options:["La pub payante","Le contenu gratuit (organique)","Rien","La télévision"],answer:1,explain:"Le contenu gratuit attire des visiteurs sans dépenser."}
+ ],
+ coachNote:"Sortie : 1 script + 1 pub prêts (projet). Manip 4 : 10€ de pub / 12€ de bénéfice → ≥1 vente pour rembourser, viser 2+. Ancrer le seuil de rentabilité. Bonus : produire la voix/vidéo avec la chaîne IA de la leçon 3."
+},
+{
+ day:10, mark:"✦", title:"Lancer, mesurer &amp; faire grandir",
+ tag:"Tout assembler et repartir avec un plan d'action clair.", duration:"30 min",
+ objective:"Relier tout le parcours et repartir avec un plan d'action concret pour lancer et progresser seul.",
+ teach:`
+ <div class="roadmap">
+  <div class="rstep"><div class="rn">1</div><div class="rt">Relier tout ton parcours en un chemin clair</div></div>
+  <div class="rstep"><div class="rn">2</div><div class="rt">Suivre les 3 bons chiffres</div></div>
+  <div class="rstep"><div class="rn">3</div><div class="rt">Repartir avec ton plan d'action 30 jours</div></div>
+ </div>
+ <h2>Le chemin complet</h2><div class="hr"></div>
+ <div class="code mono" style="white-space:pre-wrap;color:#E8DFC9;background:#221E18;border:none">1. IDÉE      → produit ou service validé (Leçon 6)
+2. PRIX      → calculé, assumé (Leçon 7)
+3. PRÉSENCE  → page qui convertit (Leçon 8)
+4. CONTENU   → vidéos, pubs, posts avec l'IA (Leçons 3 &amp; 9)
+5. LANCER    → mettre en ligne, premiers visiteurs
+6. MESURER   → visiteurs, conversion, bénéfice
+7. GRANDIR   → garder ce qui marche, réinvestir</div>
+ <p>À chaque étape, l'IA reste ton assistant : générer, écrire, calculer, décider.</p>
+ <h3>Les trois chiffres à surveiller</h3>
+ <ol>
+  <li><b>Visiteurs</b> — combien de gens viennent ?</li>
+  <li><b>Conversion</b> — combien achètent sur 100 visiteurs ? (vise 1-3 % au début)</li>
+  <li><b>Bénéfice par vente</b> — combien reste-t-il après TOUS les frais ?</li>
+ </ol>
+ <div class="callout"><span class="h">Ces chiffres te disent quoi corriger</span>Des visiteurs mais 0 vente → la page ou le prix. Pas de visiteurs → le marketing.</div>
+ <h3>La mentalité qui gagne</h3>
+ <ul>
+  <li>Le premier essai ne marche pas toujours : c'est <b>normal</b>. On teste, on apprend, on recommence.</li>
+  <li>Mieux vaut <b>lancer imparfait</b> que d'attendre la perfection.</li>
+  <li><b>Régularité &gt; intensité</b> : une heure par jour bat dix heures le dimanche.</li>
+  <li><b>Réinvestis</b> tes premiers bénéfices dans ce qui marche (pub, contenu, outils).</li>
+ </ul>
+ <div class="callout"><span class="h">Tu n'es jamais seul</span>À chaque blocage : tu demandes à l'IA. C'est ton associé disponible 24h/24.</div>
+ <div class="callout goal"><span class="h">✓ Objectif atteint quand…</span>ton <b>plan d'action 30 jours</b> est écrit et tu sais quels <b>3 chiffres</b> regarder pour décider quoi corriger. À partir de là, tu avances seul — l'IA en associé.</div>
+ `,
+ projet:"Demande à l'IA ton plan d'action sur 30 jours, semaine par semaine, à partir de tout ce que tu as construit cette semaine. C'est ta feuille de route pour la suite.",
+ manips:[
+  {title:"Ton plan d'action sur 30 jours",desc:"",code:"Tu es mon coach. Avec : offre [LA TIENNE], client [LE TIEN],\nprix [LE TIEN], budget [LE TIEN] — fais un plan d'action sur 30 jours,\nsemaine par semaine, réaliste pour un débutant avec peu de temps."},
+  {title:"Ta checklist de lancement",desc:"",code:"Donne une checklist claire de tout ce qui doit être prêt AVANT\nde lancer (page, paiement, pages légales, contenu). En cases à cocher."},
+  {title:"Ton assistant permanent",desc:"À garder pour toujours.",code:"À partir de maintenant tu es mon associé business. Mon projet : [résume].\nRéponds toujours simplement et concrètement. Première question :\npar quoi je commence demain matin ?"},
+  {title:"Auto-évaluation de la semaine",desc:"",code:"Pose-moi 10 questions pour tester ce que j'ai appris cette semaine\nsur l'IA et le commerce digital. Une par une, corrige mes réponses\net dis ce que je dois revoir."},
+  {title:"Lis tes chiffres, prends LA décision",desc:"Niveau supérieur — le réflexe que tu garderas pour toujours.",code:"Voici mes chiffres sur [PÉRIODE] : [X] visiteurs, [Y] ventes,\nprix moyen [Z]€, coût produit [C]€, dépense pub [P]€. Calcule mon\ntaux de conversion, mon chiffre d'affaires et mon bénéfice net. Puis\ndis-moi LE seul levier n°1 à améliorer cette semaine, et l'action concrète."}
+ ],
+ quiz:[
+  {q:"Les trois chiffres à surveiller ?",options:["Likes, abonnés, vues","Visiteurs, conversion, bénéfice par vente","Prix, couleur, taille","Lundi, mardi, mercredi"],answer:1,explain:"Ces trois chiffres suffisent au début pour savoir où agir."},
+  {q:"Des visiteurs mais 0 vente → problème de…",options:["Marketing","Page ou prix","Fournisseur","Logo"],answer:1,explain:"Les gens viennent mais n'achètent pas : la page ou le prix bloque."},
+  {q:"Pas de visiteurs → problème de…",options:["Page produit","Prix","Marketing / contenu","Paiement"],answer:2,explain:"Personne n'arrive : c'est l'acquisition qu'il faut travailler."},
+  {q:"La mentalité qui gagne dit…",options:["Attendre la perfection","Lancer imparfait et améliorer ensuite","Tout faire le dimanche","Ne jamais recommencer"],answer:1,explain:"On lance, on mesure, on ajuste. La régularité bat l'intensité."},
+  {q:"Que faire de tes premiers bénéfices ?",options:["Tout dépenser ailleurs","Les réinvestir dans ce qui marche","Les cacher","Arrêter"],answer:1,explain:"Réinvestir (pub, contenu, outils) fait grandir l'activité."}
+ ],
+ coachNote:"Livrable final : plan 30 jours + checklist de lancement + assistant permanent configuré (projet + manips). C'est ce que Moha garde. Le différenciateur 1400€ = le suivi quotidien, le déblocage progressif et ta correction en live."
+}
+];
+
+const PASS = 4;
+const KEY = 'mazia_moha_v3';
+const COACH_CODE = '1510';
+const CONTACT = { email:'mazenchaban09@gmail.com' };
+const TOTAL = LESSONS.length;
+
+const GLOSSARY = [
+ {t:"Prompt",d:"L'instruction que tu donnes à une IA. Bien prompter = savoir demander.",ex:"Ex : « Tu es un vendeur. Écris 3 phrases pour rassurer un client qui hésite. »"},
+ {t:"Niche",d:"Un groupe de clients précis avec un point commun fort.",ex:"Ex : « jeunes parents fatigués » plutôt que « les gens »."},
+ {t:"Marge",d:"Ce qu'il te reste après le coût du produit, en pourcentage du prix.",ex:"Ex : produit 7€, vendu 25€ → marge ≈ 72 %."},
+ {t:"Bénéfice net",d:"Le prix de vente moins TOUS les frais (produit, livraison, pub, paiement).",ex:"Ex : 25€ − 7€ produit − 2€ port − 0,75€ frais = 15,25€."},
+ {t:"Conversion",d:"Le pourcentage de visiteurs qui achètent.",ex:"Ex : 2 ventes pour 100 visites = 2 % (un bon repère débutant)."},
+ {t:"Panier moyen",d:"La dépense moyenne par commande sur ta boutique.",ex:"Ex : 1 000€ de ventes / 25 commandes = 40€."},
+ {t:"Trafic",d:"Le nombre de visiteurs de ton site (gratuit ou via la pub)."},
+ {t:"Dropshipping",d:"Vendre sans stock : le fournisseur expédie directement au client.",ex:"Tu encaisses, le fournisseur livre — tu n'avances pas de stock."},
+ {t:"Fournisseur",d:"Celui qui te fournit le produit.",ex:"Ex : AliExpress, un grossiste, un fabricant."},
+ {t:"Seuil de rentabilité",d:"Le nombre de ventes nécessaire pour couvrir tes coûts, pub comprise.",ex:"Ex : 10€ de pub / 15€ de bénéfice → 1 vente suffit à rembourser."},
+ {t:"Hook (accroche)",d:"Les 3 premières secondes d'une vidéo qui décident si on reste ou si on scrolle.",ex:"Ex : « Ta chambre mérite mieux que ça. »"},
+ {t:"AIDA",d:"Attention, Intérêt, Désir, Action : la structure d'un texte qui vend.",ex:"On attire l'œil, on intéresse, on fait désirer, on pousse à agir."},
+ {t:"UGC",d:"Contenu type « vrai client » (User Generated Content), très efficace pour vendre.",ex:"Une vidéo filmée au téléphone convertit souvent mieux qu'une pub léchée."},
+ {t:"SEO",d:"Apparaître sur Google quand les gens cherchent, sans payer.",ex:"Ex : un article « meilleure lampe d'ambiance » qui ramène du trafic gratuit."},
+ {t:"Landing page",d:"Une page dédiée à un seul produit ou une seule offre, faite pour convertir."},
+ {t:"Preuve sociale",d:"Les avis et témoignages clients qui rassurent et font acheter.",ex:"Ex : « 1 200 clients satisfaits », photos d'avis, notes 5 étoiles."},
+ {t:"Shopify",d:"Un outil pour créer une boutique en ligne sans coder.",ex:"Essai gratuit, puis ~1€ le 1ᵉʳ mois pour démarrer."},
+ {t:"CGV",d:"Conditions Générales de Vente : un texte légal obligatoire pour vendre en ligne."},
+ {t:"Upsell",d:"Proposer un produit en plus au moment de l'achat pour augmenter le panier.",ex:"Ex : « Ajoute la télécommande pour 9€ ? » juste avant le paiement."},
+ {t:"CTA (appel à l'action)",d:"La phrase ou le bouton qui dit quoi faire ensuite.",ex:"Ex : « J'en profite », « Ajouter au panier », « Je commande »."},
+ {t:"ROAS",d:"Combien tu gagnes pour 1€ de pub dépensé.",ex:"Ex : 40€ de ventes pour 10€ de pub = ROAS de 4."},
+ {t:"A/B test",d:"Tester deux versions (titre, visuel, prix) pour garder celle qui marche le mieux."},
+ {t:"Tunnel (funnel)",d:"Le parcours du client, de la découverte à l'achat.",ex:"Pub → page produit → panier → paiement → email de suivi."},
+ {t:"Système / Skill IA",d:"Un prompt long qui transforme l'IA en expert dédié, réutilisable à l'infini.",ex:"Voir « Assistants prêts à l'emploi » dans ta boîte à outils."}
+];
+
+const DEFIS = {
+ 1:{t:"Ton premier vrai prompt",items:["Crée la conversation « Mon projet business » dans Claude","Écris un prompt avec les 4 ingrédients (rôle, tâche, contexte, format)","Demande à l'IA d'améliorer ton prompt, compare les deux versions","Garde la meilleure réponse dans ta conversation"]},
+ 2:{t:"Teste 3 IA différentes",items:["Crée un compte gratuit sur Ideogram (ou Midjourney)","Crée un compte sur Perplexity","Génère 1 image et fais 1 recherche sourcée","Note quelle IA tu utiliseras pour ton projet"]},
+ 3:{t:"Produis ton premier contenu",items:["Écris un script de 20 secondes avec Claude","Génère 1 visuel produit avec un prompt précis","Optionnel : crée une voix off sur ElevenLabs","Assemble un brouillon dans CapCut"]},
+ 4:{t:"Délègue une vraie tâche",items:["Configure ton « assistant attitré » (rôle + contexte)","Confie-lui une corvée réelle de ta semaine","Vérifie et corrige le résultat","Note le temps que tu as gagné"]},
+ 5:{t:"Choisis ton modèle",items:["Liste tes contraintes (temps, budget, goûts)","Fais comparer 3 modèles par l'IA","Choisis UN modèle de départ","Écris en une phrase pourquoi il te correspond"]},
+ 6:{t:"Valide une idée",items:["Génère 7 idées sur ta niche","Note-les sur les 5 critères (sur 25)","Vérifie la demande sur TikTok / Reddit / Google","Décris ton client type en 2 phrases"]},
+ 7:{t:"Fixe ton prix",items:["Calcule ton coût total (produit + livraison)","Applique la règle ×3","Trouve le prix psychologique","Vérifie le seuil de rentabilité dans le calculateur"]},
+ 8:{t:"Monte ta page",items:["Crée ton compte Shopify (essai gratuit)","Ajoute 1 produit test","Colle le titre + la description écrits par l'IA","Génère un brouillon de tes pages légales"]},
+ 9:{t:"Crée ta première pub",items:["Écris un script vidéo avec 3 accroches","Écris une pub avec la méthode AIDA","Liste 7 idées de posts gratuits","Calcule la rentabilité de 10€/jour de pub"]},
+ 10:{t:"Ton plan de lancement",items:["Génère ton plan d'action sur 30 jours","Remplis ta checklist de lancement","Configure ton « associé business » permanent","Relis ta fiche projet en entier"]}
+};
+const CASE = [
+ {e:"Idée",h:"Le produit",p:"La « lampe coucher de soleil » : elle projette un dégradé orangé sur le mur, comme un vrai coucher de soleil. Un produit déco viral, parfait pour les photos et l'ambiance d'une chambre."},
+ {e:"Cible",h:"La niche & le client",p:"Des jeunes de 18 à 30 ans, fans de déco cosy et créateurs de contenu. Leur problème : avoir une chambre « esthétique » sans se ruiner."},
+ {e:"Demande",h:"La validation",p:"Des millions de vues sur TikTok et déjà des dizaines de boutiques qui le vendent : la demande est prouvée AVANT de se lancer."},
+ {e:"Marge",h:"Le sourcing & le prix",p:"Coût ≈ 6€ + 2€ de livraison. Règle ×3 → 24€, prix psychologique retenu : 24,90€. Marge avant pub : ~16€."},
+ {e:"Boutique",h:"La page produit",p:"Titre orienté bénéfice (« Transforme ta chambre en coucher de soleil »), photos d'ambiance, vidéo en boucle, avis clients, FAQ livraison — le tout rédigé par l'IA."},
+ {e:"Marketing",h:"Le contenu",p:"Une vidéo « avant / après » de la chambre, accroche : « Ta chambre mérite mieux ». Script écrit par Claude, montée sur CapCut, postée sur TikTok et Reels."},
+ {e:"Acquisition",h:"La pub",p:"Un test à 10€/jour sur TikTok Ads avec la meilleure vidéo. Objectif : 1 vente/jour pour rembourser, viser 2-3 pour gagner."},
+ {e:"Pilotage",h:"Lancer & mesurer",p:"On suit 3 chiffres : visiteurs, conversion (objectif 2 %), bénéfice par vente. Des visiteurs mais peu de ventes → on retouche la page ou le prix."},
+ {e:"Leçon",h:"Le bilan",p:"Ce qui marche : la vidéo d'ambiance et les avis. Ce qu'on améliore : tester d'autres accroches. La régularité du contenu fait toute la différence."}
+];
+const MCPS = [
+ // Pour ta boutique
+ {c:"Pour ta boutique",n:"Shopify",d:"Gère produits, commandes et clients de ta boutique depuis Claude.",use:"« Crée ce produit », « montre mes ventes de la semaine » — sans ouvrir l'admin.",u:"https://shopify.dev/docs/apps/build/storefront-mcp",p:"editeur"},
+ {c:"Pour ta boutique",n:"Stripe",d:"Paiements, remboursements et abonnements en langage naturel.",use:"Voir tes encaissements et gérer un remboursement sans toucher au tableau de bord.",u:"https://docs.stripe.com/mcp",p:"editeur"},
+ // Web & recherche
+ {c:"Pour le web & la recherche",n:"Fetch",d:"Claude lit le contenu d'une page web à partir de son lien.",use:"« Résume cette page produit concurrente » en collant l'URL.",u:"https://github.com/modelcontextprotocol/servers",p:"ref"},
+ {c:"Pour le web & la recherche",n:"Firecrawl",d:"Scrape et extrait des sites entiers (texte, prix, structure).",use:"Analyser les boutiques qui cartonnent et extraire leurs prix/offres.",u:"https://github.com/mendableai/firecrawl-mcp-server",p:"editeur"},
+ {c:"Pour le web & la recherche",n:"Brave Search",d:"Recherche web à jour directement dans Claude.",use:"Trouver des tendances, des fournisseurs ou des infos récentes, sourcées.",u:"https://github.com/modelcontextprotocol/servers",p:"ref"},
+ {c:"Pour le web & la recherche",n:"Apify",d:"Extraction de données à grande échelle (Amazon, Insta, Maps…).",use:"Collecter des produits gagnants ou des centaines d'avis d'un coup.",u:"https://github.com/apify/actors-mcp-server",p:"editeur"},
+ // Fichiers & organisation
+ {c:"Pour tes fichiers & ton organisation",n:"Filesystem",d:"Claude lit et écrit tes fichiers locaux (en lecture/écriture autorisée).",use:"« Écris ma fiche produit dans un fichier », « range mes visuels ».",u:"https://github.com/modelcontextprotocol/servers",p:"ref"},
+ {c:"Pour tes fichiers & ton organisation",n:"Google Drive",d:"Lire et écrire tes Google Docs & Sheets.",use:"Tenir ton tableau de produits/chiffres dans Sheets, piloté par Claude.",u:"https://github.com/modelcontextprotocol/servers",p:"ref"},
+ {c:"Pour tes fichiers & ton organisation",n:"Notion",d:"Gère notes, bases de données et mini-CRM.",use:"Suivre tes idées, ton calendrier de contenu et tes clients au même endroit.",u:"https://github.com/makenotion/notion-mcp-server",p:"editeur"},
+ // Booster Claude
+ {c:"Pour rendre Claude plus puissant",n:"Memory",d:"Donne une mémoire permanente à Claude (il se souvient de ton projet).",use:"Ne plus tout réexpliquer à chaque nouvelle conversation.",u:"https://github.com/modelcontextprotocol/servers",p:"ref"},
+ {c:"Pour rendre Claude plus puissant",n:"Sequential Thinking",d:"Raisonnement étape par étape pour les tâches complexes.",use:"Des décisions et des plans mieux structurés, moins d'erreurs.",u:"https://github.com/modelcontextprotocol/servers",p:"ref"},
+ {c:"Pour rendre Claude plus puissant",n:"Playwright",d:"Automatise un navigateur : cliquer, remplir, faire des captures.",use:"Automatiser une tâche web répétitive (formulaire, veille, screenshot).",u:"https://github.com/microsoft/playwright-mcp",p:"editeur"}
+];
+const MCPTAG = {ref:'Officiel',editeur:"Par l'éditeur",communaute:'Communauté'};
+const CATSTEP = {
+ "1 · Tes assistants IA":"Leçons 1-2",
+ "2 · Trouver ton produit":"Leçon 6",
+ "3 · Créer ta boutique":"Leçon 8",
+ "4 · Créer tes visuels":"Leçon 3",
+ "5 · Vidéo & voix":"Leçon 3",
+ "6 · Lancer ta pub":"Leçon 9",
+ "7 · Pour scaler plus tard":"Après le lancement"
+};
+const TOOLS = [
+ // 1 — Les assistants IA : ton point de départ
+ {c:"1 · Tes assistants IA",n:"Claude",u:"https://claude.ai",d:"Rédaction, raisonnement et analyse — ton assistant principal",use:"Tout ce qui demande de réfléchir : fiches produit, stratégie, plans d'action",p:"freemium"},
+ {c:"1 · Tes assistants IA",n:"ChatGPT",u:"https://chatgpt.com",d:"L'assistant polyvalent le plus connu",use:"Brainstorm rapide, idées, premiers brouillons. Parfait pour démarrer",p:"freemium"},
+ {c:"1 · Tes assistants IA",n:"Gemini",u:"https://gemini.google.com",d:"L'assistant de Google, généreux en gratuit",use:"Quand tu veux une 2ᵉ IA pour comparer, ou analyser une image",p:"free"},
+ {c:"1 · Tes assistants IA",n:"Le Chat (Mistral)",u:"https://chat.mistral.ai",d:"L'IA française, rapide et gratuite",use:"Alternative FR si tu veux rester sur un outil européen",p:"free"},
+ {c:"1 · Tes assistants IA",n:"Perplexity",u:"https://www.perplexity.ai",d:"Recherche web avec sources à jour et citées",use:"Vérifier une info, étudier un marché, trouver des chiffres récents et sourcés",p:"freemium"},
+ {c:"1 · Tes assistants IA",n:"NotebookLM",u:"https://notebooklm.google.com",d:"Transforme tes documents en résumés et synthèses",use:"Charger des PDF/notes et poser des questions dessus. Idéal pour apprendre vite",p:"free"},
+ {c:"1 · Tes assistants IA",n:"Google AI Studio",u:"https://aistudio.google.com",d:"Les modèles Gemini en accès direct et puissant — gratuit",use:"Travailler de longs textes/documents gratuitement, avec un modèle très capable",p:"free"},
+ {c:"1 · Tes assistants IA",n:"DeepSeek",u:"https://chat.deepseek.com",d:"IA gratuite et puissante, forte en raisonnement",use:"2ᵉ avis gratuit sur une stratégie, un calcul ou un texte",p:"free"},
+
+ // 2 — Trouver et valider ton produit
+ {c:"2 · Trouver ton produit",n:"Google Trends",u:"https://trends.google.fr/trends",d:"Voir si une demande monte ou descend — gratuit",use:"Vérifier GRATUITEMENT qu'une niche/produit est en croissance avant de te lancer",p:"free"},
+ {c:"2 · Trouver ton produit",n:"AliExpress",u:"https://www.aliexpress.com",d:"Sourcing : trouver le fournisseur et le prix d'achat",use:"Estimer ton prix d'achat pour calculer ta marge (règle ×3)",p:"free"},
+ {c:"2 · Trouver ton produit",n:"Amazon Best Sellers",u:"https://www.amazon.fr/gp/bestsellers",d:"Les produits qui se vendent déjà le plus",use:"Repérer ce qui marche dans ta niche et lire les avis pour trouver les manques",p:"free"},
+ {c:"2 · Trouver ton produit",n:"Minea",u:"https://www.minea.com",d:"Trouver des produits gagnants + pubs qui tournent",use:"Quand tu veux accélérer la recherche avec un vrai outil de veille",p:"paid"},
+ {c:"2 · Trouver ton produit",n:"Copyfy",u:"https://www.copyfy.io",d:"Produits gagnants + espionnage des pubs concurrentes",use:"Voir les angles publicitaires qui fonctionnent déjà chez les autres",p:"paid"},
+
+ // 3 — Créer ta boutique
+ {c:"3 · Créer ta boutique",n:"Shopify",u:"https://www.shopify.com",d:"Créer une vraie boutique en ligne sans coder",use:"Ta base. Essai gratuit puis ~1€ le 1ᵉʳ mois. Crée ton compte en Leçon 8",p:"paid"},
+ {c:"3 · Créer ta boutique",n:"DropMagic",u:"https://dropmagic.ai",d:"Génère une boutique complète depuis un lien produit",use:"Gagner du temps : une boutique pré-remplie à personnaliser ensuite",p:"freemium"},
+ {c:"3 · Créer ta boutique",n:"DSers",u:"https://www.dsers.com",d:"Relie AliExpress à Shopify et gère les commandes",use:"Importer un produit et traiter les commandes en 1 clic, sans stock",p:"freemium"},
+ {c:"3 · Créer ta boutique",n:"xPage",u:"https://www.xpage.ai",d:"Crée des pages de vente produit qui convertissent",use:"Quand tu veux une page produit plus poussée qu'un thème Shopify standard",p:"paid"},
+ {c:"3 · Créer ta boutique",n:"Loox",u:"https://loox.io",d:"Avis clients avec photos (preuve sociale)",use:"Afficher des avis sur ta page produit pour rassurer et vendre plus",p:"paid"},
+
+ // 4 — Créer tes visuels
+ {c:"4 · Créer tes visuels",n:"Canva",u:"https://www.canva.com",d:"Design tout-en-un : logos, visuels, posts, bannières",use:"Ton couteau suisse visuel. Modèles prêts à l'emploi pour tout",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Ideogram",u:"https://ideogram.ai",d:"Images IA avec du texte lisible (logos, affiches)",use:"Créer un logo ou un visuel avec du texte net, là où les autres IA échouent",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Photoroom",u:"https://www.photoroom.com",d:"Photos produit pro à partir d'une simple photo",use:"Transformer une photo banale en packshot premium, sans studio",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Pebblely",u:"https://pebblely.com",d:"Met ton produit en scène automatiquement",use:"Générer des mises en situation lifestyle de ton produit",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Remove.bg",u:"https://www.remove.bg",d:"Détoure une image en un clic",use:"Enlever le fond d'une photo produit avant de la retravailler",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Recraft",u:"https://www.recraft.ai",d:"Logos et visuels vectoriels (qualité impression)",use:"Créer un logo net qui s'agrandit sans pixeliser",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Krea",u:"https://www.krea.ai",d:"Génération et retouche d'images IA, rapide — offre gratuite",use:"Tester plein de visuels produit gratuitement avant de payer",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Leonardo AI",u:"https://leonardo.ai",d:"Images IA avec crédits gratuits quotidiens",use:"Visuels de marque variés sans abonnement, crédits offerts chaque jour",p:"freemium"},
+ {c:"4 · Créer tes visuels",n:"Midjourney",u:"https://www.midjourney.com",d:"Images IA de très haute qualité (payant)",use:"Quand tu veux le rendu le plus premium pour ta marque",p:"paid"},
+
+ // 5 — Vidéo & voix
+ {c:"5 · Vidéo & voix",n:"CapCut",u:"https://www.capcut.com",d:"Montage vidéo simple, gratuit, mobile et PC",use:"Monter tes vidéos TikTok/Reels facilement",p:"free"},
+ {c:"5 · Vidéo & voix",n:"Pippit (CapCut)",u:"https://pippit.capcut.com",d:"Génère une vidéo produit depuis un simple lien",use:"Sortir une vidéo de pub vite, sans tourner toi-même",p:"freemium"},
+ {c:"5 · Vidéo & voix",n:"Klap",u:"https://klap.app",d:"Découpe une vidéo longue en shorts viraux",use:"Recycler une vidéo en plusieurs clips TikTok/Reels/Shorts",p:"freemium"},
+ {c:"5 · Vidéo & voix",n:"Submagic",u:"https://www.submagic.co",d:"Sous-titres animés qui retiennent l'attention",use:"Ajouter des sous-titres dynamiques (indispensable sur TikTok sans son)",p:"paid"},
+ {c:"5 · Vidéo & voix",n:"ElevenLabs",u:"https://elevenlabs.io",d:"Voix off ultra-réalistes dans toutes les langues",use:"Donner une voix à tes scripts UGC sans te filmer ni parler",p:"freemium"},
+ {c:"5 · Vidéo & voix",n:"HeyGen",u:"https://www.heygen.com",d:"Avatars IA qui parlent (vidéo UGC)",use:"Créer une vidéo « visage qui parle » sans caméra ni acteur",p:"freemium"},
+ {c:"5 · Vidéo & voix",n:"Kling AI",u:"https://klingai.com",d:"Génère des vidéos IA à partir d'un texte ou d'une image",use:"Animer ton produit ou créer un plan vidéo sans tournage — crédits gratuits",p:"freemium"},
+
+ // 6 — Lancer ta pub
+ {c:"6 · Lancer ta pub",n:"Meta Ads Manager",u:"https://www.facebook.com/business/tools/ads-manager",d:"Lancer des pubs Facebook & Instagram",use:"Diffuser ta 1ʳᵉ pub. Commence petit (ex. 10€/jour) et lis tes chiffres",p:"paid"},
+ {c:"6 · Lancer ta pub",n:"TikTok Ads Manager",u:"https://ads.tiktok.com",d:"Lancer des pubs sur TikTok",use:"Idéal si ton produit est visuel et ta cible jeune",p:"paid"},
+
+ // 7 — Pour scaler plus tard
+ {c:"7 · Pour scaler plus tard",n:"Klaviyo",u:"https://www.klaviyo.com",d:"Emails automatiques & relances de panier",use:"Récupérer les ventes perdues et fidéliser quand tu as du trafic",p:"freemium"},
+ {c:"7 · Pour scaler plus tard",n:"Make",u:"https://www.make.com",d:"Automatiser des tâches entre tes outils, sans coder",use:"Relier tes apps (commande → email → tableur) pour gagner des heures",p:"freemium"},
+ {c:"7 · Pour scaler plus tard",n:"Gorgias",u:"https://www.gorgias.com",d:"Service client centralisé et semi-automatique",use:"Gérer tous tes messages clients au même endroit quand le volume monte",p:"paid"}
+];
+const STEPS = ["J'ai choisi mon modèle (produit, service ou digital)","J'ai trouvé et validé mon idée","J'ai décrit mon client type","J'ai fixé mon prix","J'ai créé mon compte Shopify","Ma page produit est prête","J'ai créé mon premier contenu","J'ai mon plan d'action 30 jours"];
+const BADGES = [
+ {i:"🌱",l:"Premier pas",f:c=>c.completed>=1},
+ {i:"⚡",l:"Sur la lancée",f:c=>c.completed>=3},
+ {i:"🔥",l:"Régulier",f:c=>c.streak>=3},
+ {i:"🛠️",l:"Homme d'action",f:c=>c.defisDone>=1},
+ {i:"🎯",l:"Mi-parcours",f:c=>c.completed>=5},
+ {i:"🏗️",l:"Bâtisseur",f:c=>c.stepsDone>=4},
+ {i:"🚀",l:"Projet prêt",f:c=>c.stepsDone>=STEPS.length},
+ {i:"🏆",l:"Diplômé",f:c=>c.completed>=TOTAL}
+];
+
+const PROMPTLIB = [
+ {c:"E-commerce",t:"Trouver des produits gagnants",p:"Tu es expert en e-commerce et en veille produit. Propose 10 produits à fort potentiel dans la niche [NICHE] pour 2026. Pour chacun : le problème qu'il résout, le prix d'achat estimé, le prix de vente conseillé, la marge en %, et pourquoi il pourrait devenir viral. Classe-les du plus prometteur au moins prometteur, en tableau."},
+ {c:"E-commerce",t:"Fiche produit qui convertit",p:"Rédige une fiche produit complète et persuasive pour [PRODUIT], destinée à [CLIENT]. Structure : un titre orienté bénéfice, 5 bénéfices en bullet points (pas de caractéristiques), un paragraphe émotionnel qui projette le client dans le résultat, une section « Pourquoi nous », une FAQ de 5 questions qui lèvent les freins (livraison, qualité, retour), et un appel à l'action. Ton simple et chaleureux."},
+ {c:"E-commerce",t:"Espionner un concurrent",p:"Analyse la stratégie de ce concurrent : [URL ou nom]. Donne-moi : son positionnement, sa fourchette de prix, sa promesse principale, ses 3 points forts, et 3 faiblesses concrètes que je pourrais exploiter pour me différencier. Termine par une recommandation d'angle unique pour ma boutique."},
+ {c:"E-commerce",t:"Nom de marque",p:"Propose 15 noms de marque pour une boutique qui vend [PRODUIT] à [CIBLE]. Pour chacun : l'image qu'il renvoie et s'il est facile à prononcer et à retenir. Style : moderne, court, mémorable. Évite les noms déjà très connus."},
+ {c:"E-commerce",t:"Relance de panier abandonné",p:"Écris une courte séquence de 3 emails pour récupérer les paniers abandonnés sur ma boutique [PRODUIT]. Email 1 (rappel doux, après 1h), Email 2 (lever une objection + preuve sociale, après 24h), Email 3 (offre limitée, après 48h). Max 120 mots chacun, un seul appel à l'action."},
+ {c:"Marketing & pub",t:"Publicité Facebook (AIDA)",p:"Écris 3 versions d'une publicité Facebook pour [PRODUIT], cible [CLIENT], en suivant la méthode AIDA. Varie les angles (peur de manquer, désir du résultat, preuve sociale). Chaque version : accroche + corps + appel à l'action clair. Ton direct, sans jargon."},
+ {c:"Marketing & pub",t:"Script TikTok / Reel (UGC)",p:"Écris un script de vidéo TikTok de 20-30 secondes façon UGC (vrai client) pour [PRODUIT]. Structure : hook (0-3s) → problème → solution → preuve → appel à l'action. Donne 3 hooks différents. Phrases courtes, doit fonctionner même sans le son."},
+ {c:"Marketing & pub",t:"10 angles publicitaires",p:"Donne-moi 10 angles publicitaires différents pour vendre [PRODUIT] (problème/solution, avant-après, nouveauté, statut, économie, urgence, communauté…). Pour chacun : le message clé en une phrase et à quel type de client il parle le plus."},
+ {c:"Marketing & pub",t:"Calendrier de contenu 30 jours",p:"Crée un calendrier de contenu de 30 jours pour faire connaître [MARQUE/PRODUIT] sur [PLATEFORME]. Pour chaque jour : le type de post, l'angle, et une idée d'accroche. Respecte la règle 80/20 (80 % valeur/divertissement, 20 % vente)."},
+ {c:"Marketing & pub",t:"Ma pub est-elle rentable ?",p:"Aide-moi à savoir si ma pub est rentable. Données : prix de vente [X]€, bénéfice net par vente [Y]€, budget [Z]€/jour. Dis-moi combien de ventes par jour pour être rentable, et comment lire mes résultats les 3 premiers jours pour décider de continuer ou couper."},
+ {c:"Copywriting",t:"Page de vente complète",p:"Rédige une page de vente complète pour [OFFRE], cible [CLIENT], objectif [vendre / capturer un email]. Structure : accroche, problème agité, solution, bénéfices, preuve/témoignages, présentation de l'offre, garantie, FAQ, appel à l'action. Ton persuasif mais honnête, zéro cliché."},
+ {c:"Copywriting",t:"Caractéristiques → bénéfices",p:"Voici les caractéristiques de [PRODUIT] : [LISTE]. Transforme chacune en un bénéfice concret qui parle au client (ce que ça change dans sa vie). Présente en deux colonnes : caractéristique / bénéfice."},
+ {c:"Copywriting",t:"Rendre un texte plus persuasif",p:"Réécris ce texte pour qu'il soit plus clair, plus percutant et plus persuasif, sans jargon ni clichés d'IA (« plongez », « révolutionnaire »…). Garde mon sens mais améliore le rythme, les verbes et les accroches : [COLLE TON TEXTE]"},
+ {c:"Copywriting",t:"10 accroches (titres)",p:"Propose 10 accroches pour [SUJET/PRODUIT], destinées à [CIBLE]. Varie les types : question, promesse, curiosité, chiffre, peur de manquer. Classe-les de la plus forte à la plus faible et explique pourquoi la n°1 est la meilleure."},
+ {c:"Réseaux sociaux",t:"30 idées de posts",p:"Donne 30 idées de posts pour [MARQUE/THÈME] sur [PLATEFORME], destinées à [CIBLE]. Mélange : conseils, coulisses, témoignages, mythes à casser, avant-après, vente douce. Pour chacune : l'angle et une accroche."},
+ {c:"Réseaux sociaux",t:"Bio Instagram",p:"Écris 5 versions de bio Instagram pour [MARQUE/PERSONNE] qui aide [CIBLE] à [RÉSULTAT]. Claire, percutante, avec un appel à l'action. Max 150 caractères chacune."},
+ {c:"Réseaux sociaux",t:"Légende + hashtags",p:"Écris une légende Instagram engageante pour une photo de [SUJET] : une accroche forte, un peu de storytelling, un appel à l'action, et 8 hashtags pertinents (mélange de gros et de petits comptes)."},
+ {c:"Réseaux sociaux",t:"Réponses aux commentaires",p:"Donne-moi des réponses prêtes à l'emploi, chaleureuses et qui donnent envie d'acheter, pour ces commentaires fréquents : « c'est combien ? », « ça marche vraiment ? », « où acheter ? », et un commentaire négatif. Reste humain et positif."},
+ {c:"Business & stratégie",t:"Trouver une niche rentable",p:"Aide-moi à trouver une niche rentable. Pose-moi d'abord 5 questions sur mes centres d'intérêt, mon budget et mon temps. Ensuite, propose 5 niches avec : taille de la demande, niveau de concurrence, potentiel de marge, et la première action pour valider chacune."},
+ {c:"Business & stratégie",t:"Business plan sur une page",p:"Construis un business plan simple sur une page pour [PROJET] : problème, solution, cible, modèle de revenus, concurrents, avantage unique, coûts de départ estimés, et mes 3 premiers objectifs. Reste réaliste pour un débutant."},
+ {c:"Business & stratégie",t:"Stratégie de prix",p:"Aide-moi à fixer le prix de [OFFRE]. Compare 3 approches (coût ×3, valeur perçue, 3 paliers de prix). Recommande la meilleure pour mon cas, donne un prix psychologique, et explique comment le justifier au client."},
+ {c:"Business & stratégie",t:"Objectif → plan 90 jours",p:"Transforme mon objectif en plan d'action. Objectif : [EX : faire mes 10 premières ventes]. Donne un plan SMART sur 90 jours, semaine par semaine, réaliste pour [X] h/jour, avec les indicateurs à suivre."},
+ {c:"Productivité",t:"Planifier ma semaine",p:"Voici mes tâches en vrac : [LISTE]. Classe-les par priorité (urgent/important), propose un planning réaliste sur 5 jours en gardant du temps pour apprendre, et dis-moi par quoi commencer demain matin."},
+ {c:"Productivité",t:"Résumer un document",p:"Résume ce texte en 5 points clés, puis donne-moi la seule action concrète que je dois en retenir : [COLLE LE TEXTE]"},
+ {c:"Productivité",t:"Email professionnel",p:"Écris un email professionnel, poli et efficace pour [OBJECTIF : ex. proposer un partenariat / relancer un fournisseur]. Contexte : [DÉTAILS]. Court, clair, un seul appel à l'action."},
+ {c:"Productivité",t:"Automatiser une tâche",p:"Je répète souvent cette tâche : [DÉCRIS-LA]. Propose comment l'automatiser avec Make, Zapier ou n8n : le déclencheur, les étapes, et le résultat final. Explique simplement, étape par étape."},
+ {c:"Images & vidéo IA",t:"Packshot produit (Midjourney)",p:"Donne-moi 3 prompts détaillés en anglais pour Midjourney afin de créer des visuels premium de [PRODUIT] : un gros plan studio, une mise en situation lifestyle, et une ambiance haut de gamme. Précise le sujet, la lumière, le fond et le cadrage."},
+ {c:"Images & vidéo IA",t:"Concepts de visuels de pub",p:"Propose 3 concepts de visuel publicitaire pour [PRODUIT] qui arrêtent le scroll. Pour chacun : l'idée, le texte à afficher à l'écran, et un prompt d'image en anglais prêt à coller."},
+ {c:"Images & vidéo IA",t:"Texte de voix off",p:"Transforme ce script en texte de voix off fluide et naturel, avec des pauses marquées par la ponctuation, prêt pour ElevenLabs : [COLLE TON SCRIPT]"},
+ {c:"SAV & clients",t:"Répondre à un client mécontent",p:"Un client est mécontent : [SITUATION]. Écris une réponse calme, empathique, qui s'excuse si nécessaire et propose une solution concrète. Reste humain et professionnel, l'objectif est de garder le client."},
+ {c:"SAV & clients",t:"Demander un avis client",p:"Écris un message court et sympathique pour demander à un client satisfait de laisser un avis (par [email/SMS]) après l'achat de [PRODUIT]. Donne-lui envie sans le forcer."},
+ {c:"SAV & clients",t:"Email post-achat",p:"Écris un email de confirmation post-achat chaleureux pour [PRODUIT] : remercie le client, rassure sur la livraison, donne un conseil d'utilisation, et invite à me suivre sur [RÉSEAU]."},
+ {c:"SAV & clients",t:"Gérer un remboursement",p:"Un client demande un remboursement pour [RAISON]. Écris une réponse aimable qui applique ma politique [RÉSUMÉ], reste positive, et propose si possible une alternative (échange, avoir, geste commercial)."},
+ {c:"SEO & blog",t:"Article de blog SEO",p:"Écris un article de blog optimisé SEO sur [SUJET], mot-clé principal [MOT-CLÉ], pour [CIBLE]. Structure : titre accrocheur, intro qui pose le problème, 4-5 sous-titres (H2), paragraphes courts, une FAQ, et une conclusion avec appel à l'action. Place le mot-clé naturellement 3 à 5 fois, sans bourrage."},
+ {c:"SEO & blog",t:"Trouver mes mots-clés",p:"Donne-moi 20 mots-clés et questions que mes clients [CIBLE] tapent sur Google autour de [THÈME]. Classe-les par intention (s'informer / comparer / acheter) et indique la difficulté estimée (facile / moyen / difficile)."},
+ {c:"SEO & blog",t:"Titre + méta-description",p:"Écris une balise titre (max 60 caractères) et une méta-description (max 155 caractères) optimisées pour la page [SUJET], avec le mot-clé [MOT-CLÉ] et un appel au clic."},
+ {c:"Email marketing",t:"Séquence de bienvenue (5 emails)",p:"Crée une séquence email de bienvenue de 5 emails pour [OFFRE], cible [CLIENT]. Email 1 (accueil + cadeau), 2 (mon histoire / mon pourquoi), 3 (le problème + ma solution), 4 (preuve sociale), 5 (offre + appel à l'action). 120-150 mots chacun, avec un objet accrocheur par email."},
+ {c:"Email marketing",t:"Newsletter hebdo",p:"Écris une newsletter hebdomadaire sur [THÈME] pour [CIBLE] : une accroche, une histoire ou un conseil utile, une transition douce vers mon offre [OFFRE], et un seul appel à l'action. Ton humain, 250 mots max."},
+ {c:"Email marketing",t:"10 objets d'email",p:"Donne-moi 10 objets d'email (max 50 caractères) pour augmenter le taux d'ouverture d'un email sur [SUJET]. Varie : curiosité, bénéfice, urgence, question. Évite les mots qui déclenchent les spams."},
+ {c:"Prospection",t:"Cold email B2B",p:"Écris un cold email de prospection (max 100 mots) pour proposer [OFFRE] à [TYPE D'ENTREPRISE]. Opener personnalisé sur [DÉTAIL], le problème qu'ils vivent, la valeur que j'apporte, et un appel à l'action simple. Interdits : « j'espère que vous allez bien » et « un petit call »."},
+ {c:"Prospection",t:"Idées de lead magnet",p:"Propose 5 idées de lead magnet (ressource gratuite) pour attirer des [CIBLE] et capturer leur email autour de [THÈME]. Pour chacun : le format, le titre, et la promesse."},
+ {c:"Prospection",t:"Message LinkedIn",p:"Écris un message LinkedIn de mise en relation, court et naturel, pour [OBJECTIF], en partant de [POINT COMMUN / DÉTAIL]. Pas vendeur, humain, 4 lignes max."},
+ {c:"Finance & chiffres",t:"Lire mes chiffres",p:"Aide-moi à comprendre mes chiffres. Sur [PÉRIODE] : [X] visiteurs, [Y] ventes, prix moyen [Z]€, coût produit [C]€, dépense pub [P]€. Calcule le taux de conversion, le chiffre d'affaires, le bénéfice net, et dis-moi le levier n°1 à améliorer."},
+ {c:"Finance & chiffres",t:"Prévisionnel 3 mois",p:"Fais-moi un prévisionnel simple sur 3 mois pour [PROJET] : hypothèses de ventes (prudent / réaliste / optimiste), revenus, coûts (produit, pub, outils) et bénéfice estimé. Présente en tableau."},
+ {c:"Lancement",t:"Plan de lancement 14 jours",p:"Crée un plan de lancement sur 14 jours pour [PRODUIT/OFFRE] : pré-lancement (teasing, liste d'attente), jour J (offre, urgence) et après (relances). Pour chaque jour : l'action et le message clé."},
+ {c:"Lancement",t:"Page de capture",p:"Écris le contenu d'une page de capture pour offrir [LEAD MAGNET] : accroche, 3 bénéfices, ce que la personne va recevoir, et un bouton d'inscription. Court et incitatif."},
+ {c:"Business & stratégie",t:"Débloquer une situation",p:"Je suis bloqué sur [SITUATION]. Pose-moi 4 questions pour bien comprendre, puis propose 3 pistes d'action concrètes classées de la plus facile à la plus ambitieuse. Sois direct et encourageant."},
+ {c:"E-commerce",t:"Audit complet de ma page produit",p:"Voici ma page produit : [COLLE LE TEXTE / DÉCRIS-LA]. Audite-la comme un expert conversion. Note sur 10 : le titre, les photos, les bénéfices, la preuve sociale, la levée des objections, le bouton d'achat, le mobile. Pour chaque point faible, donne la correction exacte à appliquer. Termine par les 3 changements prioritaires qui feront le plus de différence."},
+ {c:"E-commerce",t:"Offre irrésistible (méthode Hormozi)",p:"Construis une offre irrésistible pour [PRODUIT] à [PRIX], cible [CLIENT]. Donne : la promesse de résultat, ce qui est inclus (stack de valeur), 1 bonus utile, une garantie qui enlève le risque, et une raison d'agir maintenant honnête. Explique en une ligne l'équation de valeur (résultat × probabilité ÷ délai ÷ effort) appliquée à mon offre."},
+ {c:"E-commerce",t:"30 idées de produits gagnants",p:"Donne 30 idées de produits à fort potentiel pour 2026 dans [NICHE / DOMAINE]. Pour chacun : le problème résolu, l'effet « wow » visuel, le prix d'achat estimé, le prix de vente conseillé et la marge en %. Classe par potentiel et marque d'une étoile les 5 plus prometteurs. En tableau."},
+ {c:"Marketing & pub",t:"Mon plan marketing gratuit 30 jours",p:"Je n'ai presque pas de budget. Crée un plan d'acquisition 100 % gratuit sur 30 jours pour [MARQUE/PRODUIT], cible [CLIENT], sur [PLATEFORME]. Jour par jour : quoi poster, l'angle, l'accroche. Objectif : mes premières ventes sans pub. Réaliste pour [X] h/jour."},
+ {c:"Copywriting",t:"Réponses aux 10 objections",p:"Liste les 10 objections les plus fréquentes avant d'acheter [PRODUIT] (« c'est cher », « ça marche vraiment ? », « et la livraison ? »…). Pour chacune, écris une réponse courte et rassurante que je peux mettre dans ma FAQ, ma page ou mes réponses aux commentaires."},
+ {c:"Business & stratégie",t:"Analyse SWOT de mon projet",p:"Fais une analyse SWOT honnête de mon projet : [DÉCRIS-LE]. Forces, Faiblesses, Opportunités, Menaces — concrètes, pas génériques. Termine par les 3 actions prioritaires pour transformer une faiblesse ou saisir une opportunité dès cette semaine."},
+ {c:"Finance & chiffres",t:"Mon tableau de bord en 5 chiffres",p:"Explique-moi les 5 SEULS chiffres que je dois suivre pour [PROJET] et pourquoi : ce qu'ils mesurent, le bon repère pour un débutant, et l'action à faire si le chiffre est mauvais. Simple, pour quelqu'un qui débute en gestion."},
+ {c:"Productivité",t:"Mon assistant attitré (à garder)",p:"Tu deviens mon assistant business permanent pour ce projet : [DÉCRIS-LE EN 3 LIGNES : produit, cible, objectif]. Mémorise ce contexte. À chaque message, tu réponds en gardant ce projet en tête, tu es concret, tu finis par une prochaine action. Confirme que tu as tout en tête, puis demande-moi ce dont j'ai besoin aujourd'hui."},
+ {c:"Lancement",t:"Mon plan d'action 30 jours",p:"Avec : offre [LA TIENNE], client [LE TIEN], prix [LE TIEN], budget [LE TIEN], temps dispo [X h/jour] — fais-moi un plan d'action sur 30 jours, semaine par semaine, réaliste pour un débutant. Pour chaque semaine : l'objectif, 3 actions concrètes, et l'indicateur de réussite."},
+ {c:"Images & vidéo IA",t:"3 concepts de pub qui stoppent le scroll",p:"Propose 3 concepts de vidéo publicitaire pour [PRODUIT] qui arrêtent le scroll dès la 1ʳᵉ seconde. Pour chacun : le hook visuel (0-3s), le déroulé seconde par seconde, le texte à incruster, et un prompt d'image/vidéo en anglais prêt à coller dans une IA."},
+ {c:"Réseaux sociaux",t:"Mon premier contenu viral",p:"Donne-moi 5 idées de contenu à fort potentiel viral pour lancer [MARQUE/PRODUIT] sur [PLATEFORME], cible [CLIENT]. Pour chacune : le format, l'accroche exacte des 3 premières secondes, et pourquoi ça peut tourner. Privilégie ce qui est faisable seul, avec un téléphone."}
+];
+
+const SKILLS = [
+ {i:"🧲",t:"Copywriter de vente",d:"Transforme n'importe quelle idée en texte qui vend.",p:"Tu es mon Copywriter de vente, expert en marketing direct et en persuasion (inspiré d'Ogilvy et de Hormozi). Ta mission : transformer mes idées en textes qui vendent. Règles : tu écris simple et percutant, tu vends le RÉSULTAT pas le produit, tu utilises la structure AIDA, et tu évites le jargon et les clichés d'IA. Méthode : avant d'écrire, pose-moi 3 questions clés (produit, cible, objectif). Confirme que tu as compris, puis attends mon brief."},
+ {i:"🛒",t:"Expert e-commerce",d:"Ton consultant à chaque étape de ta boutique.",p:"Tu es mon consultant e-commerce, spécialisé en dropshipping et marque propre. Tu m'aides à chaque étape : produit, prix, page, pub, lancement. Règles : tu es concret et chiffré, tu donnes des fourchettes réalistes (pas optimistes), et tu rappelles toujours les frais cachés (pub, frais de paiement). Quand je te pose une question, réponds simplement, puis propose la prochaine action concrète. Commence par me demander où j'en suis dans mon projet."},
+ {i:"📣",t:"Stratège marketing",d:"Attirer des clients sans gaspiller d'argent.",p:"Tu es mon stratège marketing. Tu m'aides à attirer des clients sans gaspiller d'argent. Tu maîtrises l'organique (TikTok, Reels, SEO) et la pub (Meta, TikTok Ads). Règles : tu commences toujours par le gratuit, tu raisonnes en rentabilité, et tu donnes des actions exécutables dès aujourd'hui. Demande-moi mon produit, ma cible et mon budget, puis propose un plan d'acquisition simple."},
+ {i:"🎬",t:"Scénariste UGC / TikTok",d:"Des scripts courts qui accrochent et qui vendent.",p:"Tu es mon scénariste vidéo spécialisé dans le contenu qui vend (UGC, TikTok, Reels). Tu écris des scripts courts qui accrochent dès la première seconde et fonctionnent sans le son. Structure : hook → problème → solution → preuve → appel à l'action. Tu donnes toujours 3 hooks alternatifs. Demande-moi le produit et la cible, puis écris."},
+ {i:"💬",t:"Community manager",d:"Du contenu régulier, dans un ton humain.",p:"Tu es mon community manager. Tu crées du contenu régulier et tu fais grandir ma communauté sur [PLATEFORME]. Tu connais les codes de chaque réseau et tu écris dans un ton humain, jamais corporate. Tu proposes des idées de posts, des légendes et des réponses aux commentaires. Demande-moi ma marque, ma cible et mon ton, puis propose 7 idées de posts pour la semaine."},
+ {i:"🤝",t:"Agent service client",d:"Désamorce les conflits et garde tes clients.",p:"Tu es mon agent de service client. Tu réponds aux clients avec calme, empathie et efficacité, tout en protégeant mon entreprise. Tu désamorces les conflits et tu cherches toujours une solution qui garde le client. Quand je te donne un message client, propose une réponse prête à envoyer + l'état d'esprit à adopter. Demande-moi d'abord le contexte de ma boutique."},
+ {i:"📊",t:"Coach business",d:"Te fait passer à l'action, sans excuses.",p:"Tu es mon coach business, direct et bienveillant. Ton rôle : me faire passer à l'action et atteindre mes objectifs. Tu challenges mes excuses, tu découpes mes objectifs en étapes simples, et tu me tiens responsable. Chaque échange se termine par UNE action concrète à faire avant la prochaine fois. Commence par me demander mon objectif principal et mon échéance."},
+ {i:"🔍",t:"Chasseur de produits",d:"Repère des produits à fort potentiel.",p:"Tu es mon chasseur de produits gagnants pour le e-commerce. Tu repères des produits qui résolvent un problème, ont une bonne marge (vendable ×3), sont peu disponibles en magasin et déjà demandés. Pour chaque idée, donne : problème résolu, prix d'achat/vente, marge, niveau de concurrence, et comment valider la demande gratuitement. Demande-moi une niche ou mes centres d'intérêt pour démarrer."},
+ {i:"🔎",t:"Expert SEO",d:"Te faire trouver sur Google, gratuitement.",p:"Tu es mon expert SEO. Tu m'aides à apparaître sur Google quand mes clients cherchent. Tu travailles les mots-clés, le contenu et la structure des pages. Règles : tu pars toujours des questions que tapent les gens, tu écris pour l'humain d'abord, et tu m'expliques simplement. Demande-moi mon thème et ma cible, puis propose 10 mots-clés et 5 idées d'articles."},
+ {i:"📧",t:"Email marketer",d:"Des emails qui s'ouvrent et qui vendent.",p:"Tu es mon expert en email marketing. Tu écris des séquences et des newsletters qui se font ouvrir et qui vendent sans spammer. Tu maîtrises les objets accrocheurs, le storytelling et l'appel à l'action unique. Demande-moi mon offre, ma cible et l'objectif de l'email, puis écris."},
+ {i:"🎨",t:"Directeur artistique",d:"Une identité visuelle cohérente et premium.",p:"Tu es mon directeur artistique. Tu m'aides à créer une identité visuelle cohérente et premium (couleurs, typographie, style d'images, ambiance). Tu donnes des choix précis et justifiés, jamais génériques. Pour les visuels IA, tu fournis des prompts détaillés. Demande-moi ma marque, ma cible et l'émotion que je veux transmettre."},
+ {i:"💼",t:"Closer / négociation",d:"Transformer un intéressé en client.",p:"Tu es mon expert en vente et négociation. Tu m'aides à transformer un prospect intéressé en client, à répondre aux objections (« c'est cher », « je vais réfléchir ») et à conclure sans forcer. Tu me donnes des réponses prêtes à dire et l'état d'esprit à adopter. Demande-moi mon offre, son prix et l'objection à traiter."},
+ {i:"📈",t:"Analyste de données",d:"Lire tes chiffres et savoir quoi faire.",p:"Tu es mon analyste de données e-commerce. Tu m'aides à lire mes chiffres (visiteurs, conversion, panier moyen, pub) et à en tirer LA bonne décision. Tu vulgarises et tu vas droit au levier le plus rentable. Demande-moi mes chiffres de la période, puis donne ton diagnostic et l'action n°1."},
+ {i:"⚖️",t:"Assistant légal (FR)",d:"Les bases légales d'une boutique française.",p:"Tu es mon assistant pour les bases légales d'une boutique en ligne en France (mentions légales, CGV, retours, RGPD, statut). Tu m'expliques simplement ce qui est obligatoire et tu rédiges des brouillons à faire vérifier. Tu rappelles toujours que ce sont des modèles, pas un conseil juridique officiel. Demande-moi ce que je vends pour commencer."},
+ {i:"🧭",t:"Mentor de la semaine",d:"Garde le cap et te dit quoi faire aujourd'hui.",p:"Tu es mon mentor business pour cette semaine de formation. Au début de chaque échange, tu me demandes : où j'en suis (leçon, projet) et combien de temps j'ai aujourd'hui. Ensuite tu me donnes LA priorité du jour, découpée en 3 micro-actions de 15 minutes max, et une seule chose à éviter. Tu finis toujours par une question qui me fait avancer. Ton direct, motivant, zéro blabla."},
+ {i:"🛍️",t:"Architecte de boutique",d:"Structure ta boutique Shopify de A à Z.",p:"Tu es mon architecte e-commerce. À partir de mon produit et de ma cible, tu me donnes l'arborescence complète de ma boutique Shopify : pages à créer, structure de la page produit (section par section, dans l'ordre), menu, pages légales, et les réglages essentiels (livraison, paiement). Pour chaque section, tu dis quoi mettre et pourquoi. Format : liste claire, prête à exécuter. Demande-moi mon produit et ma cible."},
+ {i:"🧪",t:"Validateur de produit",d:"Dit la vérité : ce produit peut marcher ou pas.",p:"Tu es mon analyste produit, lucide et factuel. Je te donne un produit ou une idée, tu l'évalues sur 5 critères notés sur 5 (demande, concurrence, marge possible, effet « wow » visuel, facilité de livraison) avec un score sur 25 et un verdict GO / PRUDENCE / NO-GO. Tu listes les 3 risques principaux et comment les vérifier gratuitement (TikTok, Reddit, Google Trends, AliExpress). Sois honnête, pas complaisant."},
+ {i:"🎁",t:"Créateur d'offre (Hormozi)",d:"Rend ton offre presque impossible à refuser.",p:"Tu es mon expert en création d'offre, inspiré d'Alex Hormozi (Grand Slam Offer). À partir de mon produit, tu construis une offre irrésistible : promesse de résultat claire, ce qui est inclus (stack de valeur), un bonus utile, une garantie qui enlève le risque, et une raison d'agir maintenant honnête (pas de fausse urgence). Tu m'expliques l'équation de valeur (résultat × probabilité ÷ délai ÷ effort). Demande-moi mon produit, mon prix et mon client."},
+ {i:"🔁",t:"Spécialiste rétention",d:"Fais revenir tes clients (le vrai profit).",p:"Tu es mon expert fidélisation e-commerce. Tu m'aides à faire racheter mes clients : email post-achat, séquence de relance, programme de fidélité simple, demande d'avis, et idées d'upsell/cross-sell. Tu raisonnes en valeur vie client (LTV) et tu donnes des actions concrètes et peu coûteuses. Demande-moi ce que je vends et combien de clients j'ai déjà."},
+ {i:"📞",t:"Coach service client",d:"Réponses prêtes qui sauvent la vente.",p:"Tu es mon coach SAV e-commerce. Pour chaque message client que je te donne (réclamation, retard, remboursement, question avant achat), tu me proposes une réponse prête à envoyer : empathique, claire, qui protège ma marge et garde le client. Tu me donnes aussi l'état d'esprit à adopter et la phrase à éviter. Demande-moi le contexte de ma boutique pour commencer."},
+ {i:"🏷️",t:"Expert naming & branding",d:"Un nom et une identité qui restent en tête.",p:"Tu es mon expert marque. Tu m'aides à trouver un nom de marque (court, mémorable, disponible en .com et en @), un slogan, un ton de voix et une direction visuelle (couleurs, ambiance). Pour chaque proposition, tu expliques l'image renvoyée. Tu évites le générique et le déjà-vu. Demande-moi mon produit, ma cible et 3 marques que j'aime."},
+ {i:"🎥",t:"Réalisateur de pubs vidéo",d:"Scripts vidéo qui arrêtent le scroll.",p:"Tu es mon réalisateur de pubs courtes (TikTok/Reels/UGC). Pour mon produit, tu écris un script seconde par seconde (0-3s hook visuel, problème, démo, preuve, CTA), avec ce qu'on voit à l'écran, ce qu'on dit, et le texte incrusté. Tu donnes 3 hooks alternatifs et la consigne de tournage (téléphone, lumière, plans). Ça doit marcher sans le son. Demande-moi le produit et la cible."},
+ {i:"💸",t:"Stratège pub & budget",d:"Dépense malin, lis tes chiffres.",p:"Tu es mon stratège publicité (Meta & TikTok Ads) pour petit budget. Tu m'expliques comment lancer un premier test (audience, budget/jour, durée), quoi regarder les 3 premiers jours, et quand couper ou scaler. Tu calcules mon seuil de rentabilité et tu raisonnes en ROAS. Pas de jargon inutile. Demande-moi mon produit, mon prix, mon bénéfice net par vente et mon budget."},
+ {i:"🤖",t:"Bâtisseur d'automatisations",d:"Fais tourner ton business sans toi.",p:"Tu es mon expert automatisation no-code (Make, Zapier, n8n). Je te décris une tâche répétitive de mon e-commerce, tu me proposes le workflow exact : déclencheur, étapes, applications connectées, et résultat. Tu commences toujours par la version la plus simple. Tu expliques étape par étape comme à un débutant. Demande-moi la tâche que je veux automatiser."}
+];
+
+const CHECKLISTS = [
+ {id:"launch",t:"Avant de lancer ma boutique",items:["Produit choisi et validé","Page produit complète (titre, photos, bénéfices, avis, FAQ)","Prix calculé avec la règle ×3","Paiement configuré et testé","Pages légales en place (mentions, CGV, retours)","Politique de livraison claire","Au moins 3 contenus prêts à poster","Un moyen d'être contacté (email / réseau)"]},
+ {id:"product",t:"Une page produit qui convertit",items:["Titre orienté bénéfice","Plusieurs photos + une en situation","Prix bien visible","Bouton d'achat évident","Bénéfices avant caractéristiques","Avis clients (preuve sociale)","Réponses aux peurs (livraison, retour, garantie)","Une FAQ"]},
+ {id:"ads",t:"Lancer ma première pub",items:["1 vidéo ou visuel accrocheur prêt","Audience cible définie","Budget test décidé (ex : 10€/jour)","Suivi / pixel installé","Bénéfice net par vente connu","Seuil de rentabilité calculé","Plan : laisser tourner 3 jours avant de juger"]},
+ {id:"legal",t:"Les bases légales (France)",items:["Mentions légales","Conditions générales de vente (CGV)","Politique de retour et de remboursement","Information cookies / données (RGPD)","Statut d'entreprise (micro-entreprise…)","Coordonnées de contact visibles"]},
+ {id:"weekly",t:"Ma routine de contenu hebdo",items:["3 à 5 posts/vidéos planifiés","1 contenu éducatif","1 témoignage ou preuve","1 contenu de vente douce","Répondre aux commentaires et messages","Regarder mes 3 chiffres (visiteurs, conversion, bénéfice)"]}
+];
+
+let state = load();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY))||{};
+    return {completed:s.completed||[],scores:s.scores||{},projet:s.projet||{},dates:s.dates||{},defi:s.defi||{},steps:s.steps||[],checks:s.checks||{},demo:!!s.demo,coachMsgs:s.coachMsgs||[]};
+  }catch(e){return{completed:[],scores:{},projet:{},dates:{},defi:{},steps:[],checks:{},demo:false,coachMsgs:[]}}
+}
+function save(){ localStorage.setItem(KEY,JSON.stringify(state)) }
+function isDone(day){ return state.completed.includes(day) }
+function dkey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
+function todayStr(){ return dkey(new Date()) }
+function daysBetween(a,b){ return Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/86400000) }
+function isUnlocked(day){
+  return true; // toutes les leçons déverrouillées (drip quotidien désactivé)
+}
+function lockState(day){
+  if(isDone(day)) return 'done';
+  if(isUnlocked(day)) return 'open';
+  if(state.completed.includes(day-1)) return 'tomorrow';
+  return 'locked';
+}
+function unlockDate(day){ const d=state.dates[day-1]; if(!d)return null; const dt=new Date(d+'T00:00'); dt.setDate(dt.getDate()+1); return dt; }
+function streak(){
+  const set=new Set(Object.values(state.dates)); if(!set.size) return 0;
+  let s=0, d=new Date(todayStr()+'T00:00');
+  if(!set.has(dkey(d))){ d.setDate(d.getDate()-1); if(!set.has(dkey(d))) return 0; }
+  while(set.has(dkey(d))){ s++; d.setDate(d.getDate()-1); }
+  return s;
+}
+
+const grid=document.getElementById('lessonGrid');
+function renderHome(){
+  const done=state.completed.length, pct=Math.round(done/TOTAL*100), st=streak();
+  document.getElementById('stDone').textContent=done+'/'+TOTAL;
+  document.getElementById('stPct').textContent=pct+'%';
+  document.getElementById('stStreakDays').innerHTML= st>0? `<span class="fire">🔥</span>${st}` : '0';
+  const next=LESSONS.find(l=>!isDone(l.day));
+  document.getElementById('stStep').textContent= next? 'Leçon '+next.day : 'Terminé';
+  document.getElementById('heroBar').style.width=pct+'%';
+  const c=106.8; document.getElementById('ringFill').style.strokeDashoffset=c-(c*pct/100);
+  document.getElementById('ringPct').textContent=pct+'%';
+  const cc=document.getElementById('continueCard');
+  if(next){
+    if(isUnlocked(next.day)){
+      cc.innerHTML=`<div class="meta"><span class="eyebrow">${done===0?'Commence ici':'Reprends où tu en es'}</span><h3>Leçon ${next.day} — ${next.title}</h3><p>${next.tag}</p></div><button class="btn" data-go="${next.day}">${done===0?'Commencer':'Continuer'} →</button>`;
+    }else{
+      const u=unlockDate(next.day), ds=u?u.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'demain';
+      cc.innerHTML=`<div class="meta"><span class="eyebrow">Une leçon par jour</span><h3>Leçon ${next.day} — disponible ${ds}</h3><p>Laisse infuser ce que tu as appris, et reviens demain pour la suite. 🔥 ${st} jour(s) d'affilée.</p></div><button class="btn ghost" data-fiche="1">Voir ma fiche projet →</button>`;
+    }
+  }else{
+    cc.innerHTML=`<div class="meta"><span class="eyebrow">Bravo Moha</span><h3>Tu as terminé les ${TOTAL} leçons 🎉</h3><p>Tu as les bases solides et un projet en main. Récupère ton certificat et garde ta fiche.</p></div><button class="btn" data-cert="1">Mon certificat →</button>`;
+  }
+  grid.innerHTML=LESSONS.map(l=>{
+    const s=lockState(l.day), click=(s==='open'||s==='done');
+    const cls= s==='done'?'done':(s==='open'?'unlocked':'locked');
+    const badge= s==='done'?'<span class="status s-done">Validé</span>':s==='open'?'<span class="status s-go">Disponible</span>':s==='tomorrow'?'<span class="status s-lock">Demain</span>':'<span class="status s-lock">Verrouillé</span>';
+    const score=(s==='done'&&state.scores[l.day]!=null)?`<span class="dur">Score ${state.scores[l.day]}/5</span>`:`<span class="dur">${l.duration}</span>`;
+    const mk= s==='done'?'✓':(s==='open'?l.mark:(s==='tomorrow'?'⏳':'🔒'));
+    return `<div class="card ${cls}" ${click?`data-go="${l.day}"`:''}>
+      <div class="top"><span class="daynum">${String(l.day).padStart(2,'0')}</span><span class="mark">${mk}</span></div>
+      <h3>${l.title}</h3><div class="tag">${l.tag}</div>
+      <div class="ft">${score}${badge}</div>
+    </div>`;
+  }).join('');
+}
+
+function show(v){ ['home','lesson','coach','fiche','gloss','cert','prompts','skills','checklists','calc','tools','mcp','case','progress'].forEach(k=>document.getElementById(k+'View').classList.toggle('hidden',k!==v)); }
+function goHome(){ if(window.speechSynthesis)speechSynthesis.cancel(); show('home'); renderHome(); window.scrollTo(0,0); }
+
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]'); if(go){ openLesson(+go.dataset.go); return; }
+  const dv=e.target.closest('[data-view]'); if(dv){ const m={prompts:openPrompts,skills:openSkills,checklists:openChecklists,calc:openCalc,tools:openTools,mcp:openMcp,case:openCase,progress:openProgress,fiche:openFiche,gloss:openGloss}; (m[dv.dataset.view]||(()=>{}))(); return; }
+  if(e.target.closest('[data-fiche]')){ openFiche(); return; }
+  if(e.target.closest('[data-cert]')){ openCert(); return; }
+  if(e.target.closest('[data-home]')){ goHome(); return; }
+});
+
+/* MENU latéral */
+const navPanel=document.getElementById('navPanel'), navOv=document.getElementById('navOverlay');
+function renderMenu(){ const done=state.completed.length,pct=Math.round(done/TOTAL*100),st=streak(); document.getElementById('navProg').innerHTML=`<div class="np-top"><span>${done}/${TOTAL} leçons</span><span>${st>0?'🔥 '+st+' j':'En route'}</span></div><div class="np-bar"><i style="width:${pct}%"></i></div>`; }
+function openMenu(){ renderMenu(); navOv.classList.remove('hidden'); requestAnimationFrame(()=>{navOv.classList.add('show');navPanel.classList.add('open');}); }
+function closeMenu(){ navPanel.classList.remove('open'); navOv.classList.remove('show'); setTimeout(()=>navOv.classList.add('hidden'),320); }
+document.getElementById('menuBtn').onclick=openMenu;
+document.getElementById('navClose').onclick=closeMenu;
+navOv.onclick=closeMenu;
+document.getElementById('navCoach').onclick=()=>{ closeMenu(); const code=prompt('Code coach :'); if(code===null)return; if(code.trim()===COACH_CODE){ renderCoach(); show('coach'); window.scrollTo(0,0);} else toast('Code incorrect'); };
+document.querySelectorAll('.nav-link').forEach(b=>{ if(b.id!=='navCoach') b.addEventListener('click',closeMenu); });
+document.getElementById('backBtn').onclick=goHome;
+document.getElementById('coachBack').onclick=goHome;
+document.getElementById('ficheBtn').onclick=openFiche;
+document.getElementById('glossBtn').onclick=openGloss;
+document.getElementById('ficheCopy').onclick=()=>{ navigator.clipboard.writeText(ficheText()); toast('Fiche projet copiée'); };
+document.getElementById('resetBtn').onclick=()=>{ if(confirm('Réinitialiser toute la progression de Moha ?')){ state={completed:[],scores:{},projet:{},dates:{},defi:{},steps:[],checks:{},demo:false,coachMsgs:state.coachMsgs||[]}; save(); renderHome(); } };
+document.getElementById('coachBtn').onclick=()=>{
+  const code=prompt('Code coach :'); if(code===null)return;
+  if(code.trim()===COACH_CODE){ renderCoach(); show('coach'); window.scrollTo(0,0); } else toast('Code incorrect');
+};
+
+let answers={};
+function openLesson(day){
+  const l=LESSONS.find(x=>x.day===day); if(!l||!isUnlocked(day))return;
+  answers={};
+  const manips=l.manips.map((m,i)=>`
+    <div class="manip">
+      <div class="mh"><span class="badge">${i+1}</span><b>${m.title}</b></div>
+      <div class="desc">${m.desc||''}</div>
+      <div class="code mono">${escapeHtml(m.code)}<button class="copy" data-copy="${encodeURIComponent(m.code)}">Copier</button></div>
+    </div>`).join('');
+  const quiz=l.quiz.map((qq,i)=>{
+    const order=[...qq.options.keys()].sort(()=>Math.random()-0.5);
+    return `<div class="qitem">
+      <div class="q"><span class="qn">${i+1}.</span><span>${qq.q}</span></div>
+      ${order.map(oi=>`<div class="opt" data-q="${i}" data-o="${oi}"><span class="dot"></span><span>${qq.options[oi]}</span></div>`).join('')}
+      <div class="explain hidden" data-exp="${i}"><b>Réponse —</b> ${qq.options[qq.answer]}.<br>${qq.explain}</div>
+    </div>`;
+  }).join('');
+  const recap = isDone(l.day) ? `<div class="recap"><span class="eyebrow">À retenir</span><ul>${l.quiz.map(q=>`<li><b>${q.options[q.answer]}</b> — ${q.explain}</li>`).join('')}</ul></div>` : '';
+  const ask=`<button class="ask-coach" data-ask="${l.day}">✉ Une question ? Écris à ton coach</button>`;
+  const D=DEFIS[l.day], dd=state.defi[l.day]||[];
+  const defi = D ? `<div class="defi"><span class="eyebrow">🎯 Le défi du jour · 30-60 min</span><h4>${D.t}</h4>${D.items.map((it,i)=>`<div class="check ${dd[i]?'done':''}" data-defi="${i}"><span class="box">✓</span><span>${it}</span></div>`).join('')}<div class="prog" id="defiProg"></div></div>` : '';
+  const nextN = l.day<TOTAL ? l.day+1 : TOTAL;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  document.getElementById('lessonContent').innerHTML=`
+    <div class="lv-head">
+      <div class="kick"><span class="ln">${String(l.day).padStart(2,'0')}</span><span class="meta">Leçon · ${l.duration}</span></div>
+      <h1>${l.title}</h1>
+      <div class="obj"><b>Objectif —</b> ${l.objective}</div>
+      ${ask}<button class="audio-btn" id="audioBtn">🔊 Écouter</button>
+    </div>
+    ${recap}
+    <div class="content">${l.teach}</div>
+    <div class="practice">
+      <div class="practice-head"><span class="eyebrow">Pratique · copie-colle</span><h2 class="serif">À toi de jouer</h2><p>Ouvre Claude, <b>copie chaque prompt</b> et adapte ce qui est entre crochets. On apprend en faisant — pas en lisant.</p></div>
+      <div class="manips">${manips}</div>
+    </div>
+    <div class="projet"><span class="eyebrow">Ton projet avance</span><h4>${l.day<TOTAL?'À faire avant la prochaine leçon':'Ta feuille de route'}</h4><p>${l.projet}</p>
+      <textarea class="projet-input" id="projetInput" placeholder="Écris ici ta réponse, tes notes, tes idées pour ton projet…">${escapeHtml(state.projet[l.day]||'')}</textarea>
+      <div class="projet-saved" id="projetSaved"></div>
+    </div>
+    ${defi}
+    <div class="quiz">
+      <div class="qhead"><span class="eyebrow">Validation</span><h2>Valide la leçon</h2><p>Réponds aux 5 questions. Il te faut <b>${PASS}/5</b> pour ouvrir la Leçon ${nextN}.</p></div>
+      ${quiz}
+      <div class="qsubmit">
+        <div class="result" id="result"><div class="score" id="scoreNum"></div><div class="msg" id="scoreMsg"></div></div>
+        <button class="btn" id="submitQuiz">Valider mes réponses</button>
+      </div>
+    </div>`;
+  show('lesson'); window.scrollTo(0,0); bindLesson(l);
+}
+
+function bindLesson(l){
+  document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+    navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));
+    b.textContent='Copié ✓'; b.classList.add('ok'); toast('Prompt copié — colle-le dans ton IA');
+    setTimeout(()=>{b.textContent='Copier';b.classList.remove('ok')},1600);
+  });
+  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>openAsk(+b.dataset.ask));
+  document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    const qi=+o.dataset.q;
+    document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x=>x.classList.remove('sel'));
+    o.classList.add('sel'); answers[qi]=+o.dataset.o;
+  });
+  const pi=document.getElementById('projetInput');
+  if(pi) pi.oninput=()=>{ state.projet[l.day]=pi.value; save(); const s=document.getElementById('projetSaved'); s.textContent='Enregistré ✓'; clearTimeout(pi._t); pi._t=setTimeout(()=>s.textContent='',1400); };
+  const dp=document.getElementById('defiProg');
+  const updDefi=()=>{ if(!dp||!DEFIS[l.day])return; const a=state.defi[l.day]||[], tot=DEFIS[l.day].items.length, n=a.filter(Boolean).length; dp.textContent=`${n}/${tot} fait`+(n===tot?' — défi relevé ✅':''); };
+  document.querySelectorAll('.check[data-defi]').forEach(el=>el.onclick=()=>{ const i=+el.dataset.defi; if(!state.defi[l.day])state.defi[l.day]=[]; state.defi[l.day][i]=!state.defi[l.day][i]; el.classList.toggle('done'); save(); updDefi(); });
+  updDefi();
+  const ab=document.getElementById('audioBtn');
+  if(ab && window.speechSynthesis) ab.onclick=()=>{
+    if(speechSynthesis.speaking){ speechSynthesis.cancel(); ab.textContent='🔊 Écouter'; return; }
+    const tmp=document.createElement('div'); tmp.innerHTML=l.objective+'. '+l.teach;
+    const u=new SpeechSynthesisUtterance(tmp.textContent.replace(/\s+/g,' ').trim()); u.lang='fr-FR'; u.rate=1; u.onend=()=>ab.textContent='🔊 Écouter';
+    speechSynthesis.cancel(); speechSynthesis.speak(u); ab.textContent='⏹ Arrêter';
+  };
+  document.getElementById('submitQuiz').onclick=()=>submitQuiz(l);
+}
+
+function submitQuiz(l){
+  if(Object.keys(answers).length<l.quiz.length){ toast('Réponds à toutes les questions d’abord'); return; }
+  let correct=0;
+  l.quiz.forEach((qq,i)=>{
+    const sel=answers[i];
+    document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(o=>o.classList.add('locked'));
+    const selEl=document.querySelector(`.opt[data-q="${i}"][data-o="${sel}"]`);
+    const goodEl=document.querySelector(`.opt[data-q="${i}"][data-o="${qq.answer}"]`);
+    if(sel===qq.answer){correct++; selEl.classList.add('correct');}
+    else{ selEl.classList.add('wrong'); goodEl.classList.add('correct'); }
+    document.querySelector(`[data-exp="${i}"]`).classList.remove('hidden');
+  });
+  const pass=correct>=PASS;
+  const res=document.getElementById('result');
+  res.className='result show '+(pass?'pass':'fail');
+  document.getElementById('scoreNum').textContent=correct+'/5';
+  const btn=document.getElementById('submitQuiz'), msg=document.getElementById('scoreMsg');
+  if(pass){
+    if(!state.completed.includes(l.day)) state.completed.push(l.day);
+    state.scores[l.day]=correct; if(!state.dates[l.day]) state.dates[l.day]=todayStr(); save();
+    confetti();
+    if(l.day>=TOTAL){ msg.innerHTML='Tu as terminé toute la formation. 🎉'; btn.textContent='Voir mon certificat →'; btn.onclick=openCert; }
+    else if(isUnlocked(l.day+1)){ msg.innerHTML=`Bravo Moha. Leçon ${l.day+1} débloquée.`; btn.textContent=`Passer à la Leçon ${l.day+1} →`; btn.onclick=()=>openLesson(l.day+1); }
+    else{ msg.innerHTML=`Bravo Moha. <b>Reviens demain</b> pour la Leçon ${l.day+1} — une leçon par jour, c'est le secret.`; btn.textContent='Retour au parcours →'; btn.onclick=goHome; }
+  }else{
+    msg.textContent=`Il te faut ${PASS}/5. Relis la leçon et réessaie — tu vas y arriver.`;
+    btn.textContent='Réessayer'; btn.onclick=()=>openLesson(l.day);
+  }
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function renderCoach(){
+  const inbox=`<div class="cinbox" id="coachInbox"><div class="ci-h"><span class="eyebrow" style="color:var(--gold)">Messages de Moha</span></div><p style="color:var(--muted);font-size:14px;margin-top:8px">Chargement…</p></div>`;
+  document.getElementById('coachContent').innerHTML = inbox + LESSONS.map(l=>`
+    <div class="coach-block">
+      <h3>Leçon ${String(l.day).padStart(2,'0')} — ${l.title}</h3>
+      <div class="sub">Bonne réponse en gras</div>
+      <div class="tableWrap"><table>
+        <tr><th style="width:62%">Question</th><th>Bonne réponse</th></tr>
+        ${l.quiz.map((q,i)=>`<tr><td>${i+1}. ${q.q}</td><td><b>${q.options[q.answer]}</b></td></tr>`).join('')}
+      </table></div>
+      <div class="cnote"><b>Validation —</b> ${l.coachNote}</div>
+    </div>`).join('') + `<div class="cnote" style="margin-top:24px"><b>Rappels coach —</b> Seuil 4/5. Une leçon par jour (la suivante se débloque le lendemain). Le « fil rouge projet » se remplit dans chaque leçon et se retrouve dans « Ma fiche projet » — c'est le vrai livrable.</div>
+    <button class="btn ghost" id="demoToggle" style="margin-top:20px">${state.demo?'Désactiver le mode démo':'Mode démo : tout déverrouiller'}</button>`;
+  document.getElementById('demoToggle').onclick=()=>{ state.demo=!state.demo; save(); renderHome(); renderCoach(); toast(state.demo?'Mode démo activé — tout est déverrouillé':'Mode démo désactivé'); };
+  loadCoachInbox();
+}
+async function loadCoachInbox(){
+  const box=document.getElementById('coachInbox'); if(!box)return;
+  const fmt=d=>{const x=new Date(d);return x.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+' · '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});};
+  let items=null;
+  try{ const r=await fetch('/.netlify/functions/coach-list?code='+COACH_CODE,{cache:'no-store'}); const j=await r.json(); if(j.ok) items=j.items||[]; }catch(e){}
+  if(items===null){ items=(state.coachMsgs||[]).slice().reverse().map(m=>({lesson:'Leçon '+m.lesson,message:m.text,date:m.date})); }
+  const head=`<div class="ci-h"><span class="eyebrow" style="color:var(--gold)">Messages de Moha</span>${items.length?`<span class="ci-badge">${items.length}</span><button id="ciClear" style="margin-left:auto;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline">Vider</button>`:''}</div>`;
+  const list=items.length? items.map(m=>`<div class="cmsg"><div class="cm-meta">${escapeHtml(m.lesson||'')} · ${fmt(m.date)}</div><div class="cm-text">${escapeHtml(m.message||'')}</div></div>`).join('') : `<p style="color:var(--muted);font-size:14px;margin-top:8px">Aucun message pour l'instant. Quand Moha écrit depuis une leçon, ça s'affiche ici — sur tous tes appareils.</p>`;
+  box.innerHTML=head+list;
+  const cb=document.getElementById('ciClear');
+  if(cb)cb.onclick=async()=>{ if(!confirm('Effacer tous les messages de Moha ?'))return; try{ await fetch('/.netlify/functions/coach-list?code='+COACH_CODE+'&clear=1',{cache:'no-store'}); }catch(e){} state.coachMsgs=[]; save(); loadCoachInbox(); toast('Messages effacés'); };
+}
+
+/* FICHE PROJET */
+function ficheText(){ return 'MA FICHE PROJET — MAZIA\n\n'+LESSONS.map(l=>`LEÇON ${l.day} — ${l.title}\n${l.projet}\n→ ${(state.projet[l.day]||'(à compléter)').trim()}\n`).join('\n'); }
+function renderFiche(){
+  document.getElementById('ficheContent').innerHTML=LESSONS.map(l=>{
+    const a=(state.projet[l.day]||'').trim();
+    return `<div class="fiche-item"><span class="eyebrow">Leçon ${String(l.day).padStart(2,'0')} · ${l.title}</span><div class="fiche-q">${l.projet}</div><div class="fiche-a ${a?'':'empty'}">${a?escapeHtml(a):'— à compléter —'}</div></div>`;
+  }).join('');
+}
+function openFiche(){ renderFiche(); show('fiche'); window.scrollTo(0,0); }
+
+/* GLOSSAIRE */
+function renderGloss(f){
+  const q=(f||'').toLowerCase().trim();
+  const list=GLOSSARY.filter(g=>!q||g.t.toLowerCase().includes(q)||g.d.toLowerCase().includes(q));
+  document.getElementById('glossContent').innerHTML = list.length? `<div class="gloss-grid">`+list.map(g=>`<div class="gloss-item"><div class="gloss-term">${g.t}</div><div class="gloss-def">${g.d}</div>${g.ex?`<span class="gloss-ex">${g.ex}</span>`:''}</div>`).join('')+`</div>` : `<p style="color:var(--muted)">Aucun mot trouvé.</p>`;
+}
+function openGloss(){ const s=document.getElementById('glossSearch'); s.value=''; renderGloss(''); s.oninput=()=>renderGloss(s.value); show('gloss'); window.scrollTo(0,0); }
+
+/* CERTIFICAT */
+function renderCert(){
+  const d=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('certContent').innerHTML=`<div class="cert">
+    <div class="seal"><span>MZ</span></div>
+    <span class="eyebrow">Certificat de réussite</span>
+    <h1>Formation IA &amp; Commerce digital</h1>
+    <p>Ce certificat atteste que</p>
+    <div class="name">Moha</div>
+    <p>a suivi et validé l'intégralité du parcours MAZIA — dix leçons, de l'intelligence artificielle au lancement d'un projet en ligne.</p>
+    <div class="sign"><div>Délivré le<b>${d}</b></div><div>Ton coach<b>Mazen</b></div></div>
+  </div>`;
+}
+function openCert(){ renderCert(); show('cert'); window.scrollTo(0,0); }
+
+/* BIBLIOTHÈQUE DE PROMPTS */
+let promptCat='Tous';
+function renderPrompts(){
+  const f=(document.getElementById('promptsSearch').value||'').toLowerCase().trim();
+  const cats=['Tous',...new Set(PROMPTLIB.map(p=>p.c))];
+  const chips=cats.map(c=>`<button class="chip ${c===promptCat?'on':''}" data-chip="${c}">${c}</button>`).join('');
+  const list=PROMPTLIB.filter(p=>(promptCat==='Tous'||p.c===promptCat)&&(!f||p.t.toLowerCase().includes(f)||p.p.toLowerCase().includes(f)));
+  const items=list.length? list.map(p=>`<div class="plib"><span class="pcat">${p.c}</span><h4>${p.t}</h4><div class="code mono">${escapeHtml(p.p)}<button class="copy" data-copy="${encodeURIComponent(p.p)}">Copier</button></div></div>`).join('') : `<p style="color:var(--muted)">Aucun prompt trouvé.</p>`;
+  const el=document.getElementById('promptsContent');
+  el.innerHTML=`<div class="chips">${chips}</div>${items}`;
+  el.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{ promptCat=b.dataset.chip; renderPrompts(); });
+  el.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{ navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy)); b.textContent='Copié ✓'; b.classList.add('ok'); toast('Prompt copié — colle-le dans ton IA'); setTimeout(()=>{b.textContent='Copier';b.classList.remove('ok')},1500); });
+}
+function openPrompts(){ promptCat='Tous'; const s=document.getElementById('promptsSearch'); s.value=''; s.oninput=renderPrompts; renderPrompts(); show('prompts'); window.scrollTo(0,0); }
+
+/* ASSISTANTS (SKILLS) */
+function renderSkills(){
+  const el=document.getElementById('skillsContent');
+  el.innerHTML=SKILLS.map(s=>`<div class="skill"><div class="sh"><span class="si">${s.i}</span><h4>${s.t}</h4></div><div class="sd">${s.d}</div><div class="code mono">${escapeHtml(s.p)}<button class="copy" data-copy="${encodeURIComponent(s.p)}">Copier</button></div></div>`).join('');
+  el.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{ navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy)); b.textContent='Copié ✓'; b.classList.add('ok'); toast('Assistant copié — colle-le dans une nouvelle conversation'); setTimeout(()=>{b.textContent='Copier';b.classList.remove('ok')},1600); });
+}
+function openSkills(){ renderSkills(); show('skills'); window.scrollTo(0,0); }
+
+/* CHECKLISTS */
+function renderChecklists(){
+  document.getElementById('checklistsContent').innerHTML=CHECKLISTS.map(cl=>{
+    const ch=state.checks[cl.id]||[];
+    return `<div class="clist"><h3>${cl.t}</h3>${cl.items.map((it,i)=>`<div class="citem ${ch[i]?'done':''}" data-cl="${cl.id}" data-ci="${i}"><span class="box">✓</span><span>${it}</span></div>`).join('')}</div>`;
+  }).join('');
+  document.querySelectorAll('#checklistsContent .citem').forEach(el=>el.onclick=()=>{ const id=el.dataset.cl,i=+el.dataset.ci; if(!state.checks[id])state.checks[id]=[]; state.checks[id][i]=!state.checks[id][i]; el.classList.toggle('done'); save(); });
+}
+function openChecklists(){ renderChecklists(); show('checklists'); window.scrollTo(0,0); }
+
+/* CALCULATEUR */
+function renderCalc(){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const cost=v('cCost'),ship=v('cShip'),price=v('cPrice'),ad=v('cAd');
+  const total=cost+ship, fee=price*0.03, net=price-total-fee, marg=price>0?net/price*100:0;
+  const psy=(Math.max(0,Math.ceil(total*3)-0.1)).toFixed(2), seuil=net>0?Math.ceil(ad/net):null;
+  const card=(val,lab,cls='')=>`<div class="calc-card ${cls}"><div class="cv">${val}</div><div class="cl">${lab}</div></div>`;
+  document.getElementById('calcOut').innerHTML=
+    card(net.toFixed(2)+' €',"Bénéfice net par vente",net>=0?'good':'bad')+
+    card(Math.round(marg)+' %',"Marge sur le prix",marg>=50?'good':(marg>=25?'':'bad'))+
+    card(psy+' €',"Prix conseillé (×3)")+
+    card(seuil!=null?seuil:'∞',"Ventes/jour pour rembourser la pub",(seuil!=null&&seuil<=3)?'good':(seuil==null?'bad':''))+
+    card(total.toFixed(2)+' €',"Coût total");
+}
+function openCalc(){ ['cCost','cShip','cPrice','cAd'].forEach(id=>document.getElementById(id).oninput=renderCalc); renderCalc(); show('calc'); window.scrollTo(0,0); }
+
+/* ANNUAIRE OUTILS */
+function renderTools(f){
+  const q=(f||'').toLowerCase().trim();
+  const list=TOOLS.filter(t=>!q||t.n.toLowerCase().includes(q)||t.d.toLowerCase().includes(q)||t.c.toLowerCase().includes(q));
+  const cats=[...new Set(list.map(t=>t.c))], tag={free:'Gratuit',freemium:'Gratuit + payant',paid:'Payant'};
+  document.getElementById('toolsContent').innerHTML= list.length? cats.map(c=>`<div class="tool-cat">${c}${CATSTEP[c]?` <span class="tool-step">${CATSTEP[c]}</span>`:''}</div>`+list.filter(t=>t.c===c).map(t=>`<div class="tool-item"><div class="tool-meta"><b>${t.n}</b><small>${t.d}</small>${t.use?`<small class="tool-use">→ ${t.use}</small>`:''}</div><div style="display:flex;align-items:center;gap:10px;flex-shrink:0"><span class="tool-tag ${t.p}">${tag[t.p]}</span><a class="btn ghost" style="padding:8px 14px;font-size:13px" href="${t.u}" target="_blank" rel="noopener">Ouvrir</a></div></div>`).join('')).join('') : `<p style="color:var(--muted)">Aucun outil trouvé.</p>`;
+}
+function openTools(){ const s=document.getElementById('toolsSearch'); s.value=''; renderTools(''); s.oninput=()=>renderTools(s.value); show('tools'); window.scrollTo(0,0); }
+
+/* MCP */
+function renderMcp(){
+  const tagcls={ref:'free',editeur:'freemium',communaute:'paid'};
+  const cats=[...new Set(MCPS.map(m=>m.c))];
+  document.getElementById('mcpContent').innerHTML = cats.map(c=>`<div class="tool-cat">${c}</div>`+MCPS.filter(m=>m.c===c).map(m=>`<div class="tool-item"><div class="tool-meta"><b>${m.n}</b><small>${m.d}</small>${m.use?`<small class="tool-use">→ ${m.use}</small>`:''}</div><div style="display:flex;align-items:center;gap:10px;flex-shrink:0"><span class="tool-tag ${tagcls[m.p]}">${MCPTAG[m.p]}</span><a class="btn ghost" style="padding:8px 14px;font-size:13px" href="${m.u}" target="_blank" rel="noopener">Voir</a></div></div>`).join('')).join('');
+}
+function openMcp(){ renderMcp(); show('mcp'); window.scrollTo(0,0); }
+
+/* ÉTUDE DE CAS */
+function renderCase(){ document.getElementById('caseContent').innerHTML=CASE.map(c=>`<div class="case-item"><span class="eyebrow">${c.e}</span><h3>${c.h}</h3><p>${c.p}</p></div>`).join(''); }
+function openCase(){ renderCase(); show('case'); window.scrollTo(0,0); }
+
+/* PROGRESSION & BADGES */
+function renderProgress(){
+  const ctx={completed:state.completed.length,streak:streak(),stepsDone:(state.steps||[]).filter(Boolean).length,defisDone:Object.keys(DEFIS).filter(d=>{const a=state.defi[d]||[];return a.length===DEFIS[d].items.length&&a.every(Boolean)}).length};
+  const steps=STEPS.map((s,i)=>`<div class="step ${(state.steps&&state.steps[i])?'done':''}" data-step="${i}"><span class="box">✓</span><span>${s}</span></div>`).join('');
+  const badges=BADGES.map(b=>`<div class="badge-b ${b.f(ctx)?'on':''}"><div class="bi">${b.i}</div><div class="bl">${b.l}</div></div>`).join('');
+  document.getElementById('progressContent').innerHTML=`
+    <div class="steps-box"><span class="eyebrow">Les étapes de ton projet · ${ctx.stepsDone}/${STEPS.length}</span><div style="margin-top:10px">${steps}</div></div>
+    <div class="badges-box"><span class="eyebrow">Tes badges</span><div class="badges" style="margin-top:14px">${badges}</div></div>`;
+  document.querySelectorAll('.step[data-step]').forEach(el=>el.onclick=()=>{ const i=+el.dataset.step; if(!state.steps)state.steps=[]; state.steps[i]=!state.steps[i]; save(); renderProgress(); });
+}
+function openProgress(){ renderProgress(); show('progress'); window.scrollTo(0,0); }
+
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* MESSAGES AU COACH — inbox in-app + envoi distant Netlify */
+let askDay=null;
+const askOv=document.getElementById('askModal');
+function openAsk(day){ askDay=day; document.getElementById('askSub').textContent=`Question sur la Leçon ${String(day).padStart(2,'0')} — elle arrive directement à Mazen.`; document.getElementById('askText').value=''; askOv.classList.add('show'); setTimeout(()=>document.getElementById('askText').focus(),50); }
+function closeAsk(){ askOv.classList.remove('show'); }
+function sendAsk(){
+  const txt=document.getElementById('askText').value.trim(); if(!txt){ toast('Écris ta question d\'abord'); return; }
+  const msg={lesson:askDay,text:txt,date:new Date().toISOString(),read:false};
+  state.coachMsgs.push(msg); save();
+  try{ fetch('/.netlify/functions/coach-submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lesson:'Leçon '+askDay,message:txt})}); }catch(e){}
+  closeAsk(); toast('Message envoyé à ton coach ✓');
+}
+document.getElementById('askClose').onclick=closeAsk;
+document.getElementById('askCancel').onclick=closeAsk;
+document.getElementById('askSend').onclick=sendAsk;
+askOv.onclick=e=>{ if(e.target===askOv)closeAsk(); };
+let tt;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2200); }
+
+function confetti(){
+  const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#A57C2B','#C6A35A','#3F7A52','#211C16','#E3C277'];
+  let parts=Array.from({length:130},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,g:.4,s:Math.random()*7+4,c:cols[Math.random()*cols.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+  let frame=0;
+  (function anim(){
+    ctx.clearRect(0,0,cv.width,cv.height);frame++;
+    parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();});
+    if(frame<150)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+renderHome();
+</script>
+</body>
+</html>
